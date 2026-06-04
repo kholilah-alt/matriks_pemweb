@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Metadata Halaman Determinan & Invers -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Determinan & Invers - MatriksEdu UNRAM</title>
+
+    <!-- Link CSS Utama dan Ikon -->
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER (BAGIAN ATAS) -->
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="file/logo_unram.png" alt="Logo UNRAM">
+            <div class="brand-text">
+                <h2>MatriksEdu</h2>
+                <span>UNIVERSITAS MATARAM</span>
+            </div>
+        </a>
+        <!-- Navigasi Atas - Memenuhi Aturan 1 -->
+        <nav class="nav-top">
+            <ul>
+                <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Profil <i class="fa fa-chevron-down"></i></a>
+                    <div class="submenu">
+                        <a href="profil.html"><i class="fa fa-info-circle"></i> Tentang MatriksEdu</a>
+                        <a href="#footer"><i class="fa fa-phone"></i> Kontak Kami</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Layanan <i class="fa fa-chevron-down"></i></a>
+                    <div class="submenu">
+                        <a href="https://unram.ac.id" target="_blank"><i class="fa fa-globe"></i> Web UNRAM</a>
+                        <a href="#"><i class="fa fa-user-graduate"></i> Portal Mahasiswa</a>
+                    </div>
+                </li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- WRAPPER KONTEN UTAMA -->
+    <div class="main-wrapper">
+        <!-- SIDEBAR NAVIGASI (KIRI) -->
+        <aside class="sidebar-kiri">
+            <div class="sidebar-card">
+                <h3><i class="fa fa-bars"></i> Navigasi Materi</h3>
+                <nav class="nav-side">
+                    <div class="side-item">
+                        <input type="checkbox" id="menu-materi" class="side-toggle" checked>
+                        <label for="menu-materi" class="side-parent">Materi Utama</label>
+                        <ul class="side-sub">
+                            <li><a href="pengertian.html"><i class="fa fa-book"></i> Pengertian & Ordo</a></li>
+                            <li><a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a></li>
+                            <li><a href="determinan.html" class="active"><i class="fa fa-th-large"></i> Determinan &
+                                    Invers</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="side-item">
+                        <input type="checkbox" id="menu-media" class="side-toggle">
+                        <label for="menu-media" class="side-parent">Media Belajar</label>
+                        <ul class="side-sub">
+                            <li style="margin-bottom: 8px;">
+                                <input type="checkbox" id="sub-video" class="sub-toggle">
+                                <label for="sub-video" class="sub-parent"><i class="fa fa-play-circle"></i> Video
+                                    Tutorial</label>
+                                <ul class="side-sub-sub">
+                                    <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Lokal: Pengertian</a>
+                                    </li>
+                                    <li><a href="video_lokal_2.html"><i class="fa fa-video"></i> Lokal: Operasi</a></li>
+                                    <li><a href="video_yt_1.html"><i class="fab fa-youtube"></i> YouTube: Dasar SMA</a>
+                                    </li>
+                                    <li><a href="video_yt_2.html"><i class="fab fa-youtube"></i> YouTube: Perkalian</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li style="margin-bottom: 8px;">
+                                <a href="gambar.html"><i class="fa fa-image"></i> Gambar / Infografis</a>
+                            </li>
+                            <li style="margin-bottom: 8px;">
+                                <input type="checkbox" id="sub-pdf" class="sub-toggle">
+                                <label for="sub-pdf" class="sub-parent"><i class="fa fa-file-pdf"></i> Modul &
+                                    LKPD</label>
+                                <ul class="side-sub-sub">
+                                    <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul Matriks (PDF)</a>
+                                    </li>
+                                    <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Konsep (PDF)</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="side-item">
+                        <input type="checkbox" id="menu-evaluasi" class="side-toggle">
+                        <label for="menu-evaluasi" class="side-parent">Evaluasi & Diskusi</label>
+                        <ul class="side-sub">
+                            <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li>
+                            <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- AREA MATERI (TENGAH) -->
+        <main class="materi-utama">
+            <div class="content-header">
+                <i class="fa fa-th-large" style="font-size: 2.5rem; color: var(--biru-unram);"></i>
+                <h1>Determinan & Invers</h1>
+            </div>
+
+            <div class="content-body">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <img src="img_determinant.png" alt="Ilustrasi Geometris Determinan"
+                        style="width: 100%; max-width: 500px; border-radius: 15px; box-shadow: var(--shadow-soft);">
+                    <p style="font-size: 0.9rem; color: #7f8c8d; margin-top: 10px;">Ilustrasi: Secara geometris,
+                        determinan matriks 2x2 melambangkan luas jajaran genjang yang dibentuk oleh vektor kolomnya.</p>
+                </div>
+
+                <h3>1. Determinan Matriks Ordo 2×2</h3>
+                <p>Determinan matriks adalah sebuah nilai skalar yang dihasilkan dari elemen-elemen matriks persegi.
+                    Untuk matriks A berordo 2×2, determinan dihitung dengan mengurangkan hasil kali diagonal utama
+                    dengan hasil kali diagonal samping.</p>
+
+                <div class="matrix-equation">
+                    <div class="equation-operator">det(A) = |A| =</div>
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">|</div>
+                        <div class="matrix-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="matrix-cell cell-highlight-blue">a</div>
+                            <div class="matrix-cell cell-highlight-red">b</div>
+                            <div class="matrix-cell cell-highlight-red">c</div>
+                            <div class="matrix-cell cell-highlight-blue">d</div>
+                        </div>
+                        <div class="matrix-bracket-right">|</div>
+                    </div>
+                    <div class="equation-operator">=</div>
+                    <div class="equation-operator" style="font-size: 1.5rem;"><span
+                            style="color: var(--biru-unram);">ad</span> - <span style="color: #e74c3c;">bc</span></div>
+                </div>
+
+                <div class="soal-card">
+                    <p><strong>Contoh:</strong></p>
+                    <p>Jika A = <span class="matrix-container"
+                            style="transform: scale(0.6); transform-origin: left;"><span
+                                class="matrix-bracket-left">[</span><span class="matrix-grid"
+                                style="grid-template-columns: repeat(2, 1fr);"><span class="matrix-cell">3</span><span
+                                    class="matrix-cell">2</span><span class="matrix-cell">1</span><span
+                                    class="matrix-cell">4</span></span><span
+                                class="matrix-bracket-right">]</span></span></p>
+                    <p>Maka det(A) = (3 × 4) − (2 × 1) = 12 − 2 = <strong>10</strong>.</p>
+                </div>
+
+                <h3>2. Determinan Matriks Ordo 3×3 (Aturan Sarrus)</h3>
+                <p>Untuk matriks 3x3, metode yang paling mudah digunakan adalah <strong>Aturan Sarrus</strong>. Caranya
+                    adalah dengan menyalin kembali dua kolom pertama di sebelah kanan matriks.</p>
+
+                <div class="matrix-equation" style="background: white;">
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">|</div>
+                        <div class="matrix-grid" style="grid-template-columns: repeat(5, 1fr);">
+                            <div class="matrix-cell cell-highlight-blue">a</div>
+                            <div class="matrix-cell cell-highlight-blue">b</div>
+                            <div class="matrix-cell cell-highlight-blue">c</div>
+                            <div class="matrix-cell" style="border-left: 2px dashed #ccc; color: #888;">a</div>
+                            <div class="matrix-cell" style="color: #888;">b</div>
+
+                            <div class="matrix-cell">d</div>
+                            <div class="matrix-cell cell-highlight-blue">e</div>
+                            <div class="matrix-cell cell-highlight-blue">f</div>
+                            <div class="matrix-cell" style="border-left: 2px dashed #ccc; color: #888;">d</div>
+                            <div class="matrix-cell" style="color: #888;">e</div>
+
+                            <div class="matrix-cell">g</div>
+                            <div class="matrix-cell">h</div>
+                            <div class="matrix-cell cell-highlight-blue">i</div>
+                            <div class="matrix-cell" style="border-left: 2px dashed #ccc; color: #888;">g</div>
+                            <div class="matrix-cell" style="color: #888;">h</div>
+                        </div>
+                        <div class="matrix-bracket-right">|</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: var(--biru-unram);"><strong>det(A) = (aei + bfg + cdh) - (ceg + afh
+                        + bdi)</strong></p>
+
+
+                <h3>3. Invers Matriks Ordo 2×2</h3>
+                <p>Invers matriks A (ditulis <strong>A⁻¹</strong>) adalah matriks yang jika dikalikan dengan A akan
+                    menghasilkan matriks identitas (I). Matriks memiliki invers jika dan hanya jika <strong>det(A) ≠
+                        0</strong>.</p>
+
+                <div class="matrix-equation">
+                    <div class="equation-operator">A⁻¹ =</div>
+                    <div class="equation-operator" style="font-size: 1.2rem;">
+                        <div style="border-bottom: 2px solid var(--biru-unram); text-align: center;">1</div>
+                        <div style="text-align: center;">det(A)</div>
+                    </div>
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="matrix-cell cell-highlight-gold">d</div>
+                            <div class="matrix-cell cell-highlight-red">-b</div>
+                            <div class="matrix-cell cell-highlight-red">-c</div>
+                            <div class="matrix-cell cell-highlight-gold">a</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </div>
+
+                <p>Bagian matriks di sebelah kanan disebut sebagai <strong>Adjoin</strong> matriks A. Cara membuatnya
+                    sangat mudah: Tukar posisi elemen diagonal utama (a dan d), lalu kalikan elemen diagonal samping (b
+                    dan c) dengan -1.</p>
+
+                <div class="soal-card" style="border-left-color: #e74c3c; background: #fdf3f2;">
+                    <p><strong>Catatan Penting:</strong> Jika determinan sebuah matriks adalah 0, maka matriks tersebut
+                        <strong>tidak memiliki invers</strong> karena akan terjadi pembagian dengan 0. Matriks seperti
+                        ini disebut sebagai <em>Matriks Singular</em>.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- SIDEBAR KONTEN CEPAT (KANAN) -->
+        <aside class="sidebar-kanan">
+            <div class="sidebar-card" style="background: var(--biru-tua);">
+                <h3><i class="fa fa-info-circle"></i> Determinan 2&times;2</h3>
+                <div style="padding: 10px 0; font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9);">
+                    <p style="margin-bottom: 8px;">|A| = <strong>ad &minus; bc</strong></p>
+                    <p>Matriks dengan |A| = 0 disebut matriks singular dan tidak memiliki invers.</p>
+                </div>
+            </div>
+            <div class="sidebar-card">
+                <h3><i class="fa fa-key"></i> Invers 2&times;2</h3>
+                <div style="padding: 10px 0; font-size: 0.85rem; line-height: 1.5;">
+                    <p style="margin-bottom: 8px;">A<sup>-1</sup> = 1/|A| &times; Adjoin(A)</p>
+                    <p>Adjoin(A) diperoleh dengan menukar a dan d, serta mengalikan b dan c dengan -1.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER - Memenuhi Aturan 3 -->
+    <footer id="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-col-brand">
+                    <img src="file/logo_unram.png" alt="Logo UNRAM" style="height: 40px;">
+                    <h4 style="display: inline-block; margin-left: 10px;">MatriksEdu</h4>
+                </div>
+                <p style="font-size: 0.85rem; color: #bdc3c7;">Media Pembelajaran Matematika Interaktif<br>FKIP
+                    Universitas Mataram.</p>
+                <div class="social-links">
+                    <a href="https://wa.me/6283894967249" class="social-icon" title="WhatsApp" target="_blank"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/sitikholilahagustia?igsh=MTNoOHpwNTdzZXBqaA=="
+                        class="social-icon" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kholilah_23?_r=1&_t=ZS-96B45etaTbE" class="social-icon"
+                        title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/17bgmoMnb4/" class="social-icon" title="Facebook"
+                        target="_blank"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="pengertian.html">Materi Matriks</a></li>
+                    <li><a href="video.html">Video Belajar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Link</h4>
+                <ul>
+                    <li><a href="https://unram.ac.id" target="_blank">Web UNRAM</a></li>
+                    <li><a href="#">Portal Mahasiswa</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 MatriksEdu - Universitas Mataram.
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LKPD Matriks PDF - MatriksEdu UNRAM">
+    <title>LKPD Matriks - MatriksEdu UNRAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <a href="beranda.html" class="header-brand">
+        <img src="file/logo_unram.png" alt="Logo UNRAM">
+        <div class="brand-text"><h2>MatriksEdu</h2><span>UNIVERSITAS MATARAM</span></div>
+    </a>
+    <nav class="nav-top">
+        <ul>
+            <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Materi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="pengertian.html"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a>
+                    <a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a>
+                    <a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Panduan <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="profil.html"><i class="fa fa-user-circle"></i> Profil Pengembang</a>
+                    <a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya &amp; Jawab</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Evaluasi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a>
+                    <a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Interaktif</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="main-wrapper">
+
+    <aside class="sidebar-kiri">
+        <div class="sidebar-card">
+            <h3><i class="fa fa-bars"></i> Navigasi Materi</h3>
+            <nav class="nav-side">
+                <div class="side-item">
+                    <input type="checkbox" id="menu-materi" class="side-toggle">
+                    <label for="menu-materi" class="side-parent">Materi Utama</label>
+                    <ul class="side-sub">
+                        <li><a href="pengertian.html"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a></li>
+                        <li><a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a></li>
+                        <li><a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a></li>
+                    </ul>
+                </div>
+                <div class="side-item">
+                    <input type="checkbox" id="menu-media" class="side-toggle" checked>
+                    <label for="menu-media" class="side-parent">Media Belajar</label>
+                    <ul class="side-sub">
+                        <li style="margin-bottom:6px">
+                            <input type="checkbox" id="sub-video" class="sub-toggle">
+                            <label for="sub-video" class="sub-parent"><i class="fa fa-play-circle"></i> Video Tutorial</label>
+                            <ul class="side-sub-sub">
+                                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Lokal: Pengertian</a></li>
+                                <li><a href="video_lokal_2.html"><i class="fa fa-video"></i> Lokal: Operasi</a></li>
+                                <li><a href="video_yt_1.html"><i class="fab fa-youtube"></i> YouTube: Dasar</a></li>
+                                <li><a href="video_yt_2.html"><i class="fab fa-youtube"></i> YouTube: Perkalian</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="gambar.html"><i class="fa fa-image"></i> Gambar / Infografis</a></li>
+                        <li style="margin-bottom:6px">
+                            <input type="checkbox" id="sub-pdf" class="sub-toggle" checked>
+                            <label for="sub-pdf" class="sub-parent"><i class="fa fa-file-pdf"></i> Modul &amp; LKPD</label>
+                            <ul class="side-sub-sub">
+                                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul (PDF)</a></li>
+                                <li><a href="pdf_lkpd.html" class="active"><i class="fa fa-file-signature"></i> LKPD (PDF)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-item">
+                    <input type="checkbox" id="menu-evaluasi" class="side-toggle">
+                    <label for="menu-evaluasi" class="side-parent">Evaluasi &amp; Diskusi</label>
+                    <ul class="side-sub">
+                        <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li>
+                        <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="materi-utama">
+        <div class="content-header">
+            <i class="fa fa-file-signature" style="font-size:2.2rem;color:var(--biru-unram)"></i>
+            <h1>LKPD: Konsep Matriks</h1>
+        </div>
+        <div class="content-body">
+            <p>Lembar Kerja Peserta Didik (LKPD) berikut berisi latihan terstruktur tentang konsep dasar matriks.
+               Unduh dan kerjakan secara mandiri atau bersama teman.</p>
+
+            <iframe
+                src="file/lkpd matriks.pdf"
+                class="pdf-frame"
+                title="LKPD Matriks">
+            </iframe>
+
+            <div class="soal-card" style="margin-top:20px">
+                <p><strong><i class="fa fa-download" style="color:var(--biru-unram)"></i> Unduh Berkas:</strong></p>
+                <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+                    <a href="file/lkpd matriks.pdf" download
+                       style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--biru-unram);color:white;border-radius:10px;text-decoration:none;font-weight:600">
+                        <i class="fa fa-download"></i> Unduh LKPD (PDF)
+                    </a>
+                    <a href="file/lkpd-daring-konsep-matriks-dan-kesamaan-matriks.pdf" download
+                       style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--emas);color:#333;border-radius:10px;text-decoration:none;font-weight:600">
+                        <i class="fa fa-download"></i> Unduh LKPD Daring
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="sidebar-kanan">
+        <div class="sidebar-card">
+            <h3><i class="fa fa-file-pdf"></i> Dokumen PDF</h3>
+            <ul style="list-style:none;font-size:0.83rem">
+                <li style="margin-bottom:9px">
+                    <a href="pdf_modul.html" style="color:rgba(255,255,255,0.85);text-decoration:none;display:flex;align-items:center;gap:8px">
+                        <i class="fa fa-file-pdf" style="color:var(--emas)"></i> Modul Matriks
+                    </a>
+                </li>
+                <li style="padding:8px;background:rgba(255,255,255,0.15);border-radius:8px">
+                    <strong style="color:var(--emas)">&#9654; LKPD Aktif</strong><br>
+                    <span style="color:rgba(255,255,255,0.85)">Konsep Matriks</span>
+                </li>
+            </ul>
+        </div>
+        <div class="sidebar-card">
+            <h3><i class="fa fa-info-circle"></i> Petunjuk LKPD</h3>
+            <div style="font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.9)">
+                <p style="margin-bottom:7px">1. Baca petunjuk dengan saksama</p>
+                <p style="margin-bottom:7px">2. Kerjakan secara urut</p>
+                <p style="margin-bottom:7px">3. Diskusikan dengan teman jika perlu</p>
+                <p>4. Konsultasikan dengan guru</p>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<footer id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <img src="file/logo_unram.png" alt="Logo UNRAM" style="height:38px">
+                <h4 style="margin-bottom:0;color:var(--emas)">MatriksEdu</h4>
+            </div>
+            <p>Media Pembelajaran Matematika Interaktif<br>FKIP Universitas Mataram.</p>
+            <div class="social-links">
+                <a href="https://wa.me/6283894967249" class="social-icon" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/sitikholilahagustia" class="social-icon" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@kholilah_23" class="social-icon" title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/share/17bgmoMnb4/" class="social-icon" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="beranda.html"><i class="fa fa-home"></i> Beranda</a></li>
+                <li><a href="pengertian.html"><i class="fa fa-book"></i> Materi Matriks</a></li>
+                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Video Belajar</a></li>
+                <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li>
+                <li><a href="profil.html"><i class="fa fa-user"></i> Profil</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Link Terkait</h4>
+            <ul>
+                <li><a href="https://unram.ac.id" target="_blank"><i class="fa fa-globe"></i> Website UNRAM</a></li>
+                <li><a href="https://fkip.unram.ac.id" target="_blank"><i class="fa fa-university"></i> FKIP UNRAM</a></li>
+                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul Matriks</a></li>
+                <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Matriks</a></li>
+                <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 MatriksEdu &mdash; FKIP Universitas Mataram.</div>
+</footer>
+</body>
+</html>

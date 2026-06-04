@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pengertian dan Ordo Matriks - MatriksEdu UNRAM">
+    <title>Pengertian Matriks - MatriksEdu UNRAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <a href="beranda.html" class="header-brand">
+        <img src="file/logo_unram.png" alt="Logo UNRAM">
+        <div class="brand-text"><h2>MatriksEdu</h2><span>UNIVERSITAS MATARAM</span></div>
+    </a>
+    <nav class="nav-top">
+        <ul>
+            <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Materi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="pengertian.html"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a>
+                    <a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a>
+                    <a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Panduan <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="profil.html"><i class="fa fa-user-circle"></i> Profil Pengembang</a>
+                    <a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya &amp; Jawab</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Evaluasi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a>
+                <div class="submenu">
+                    <a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a>
+                    <a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Interaktif</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="main-wrapper">
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar-kiri">
+        <div class="sidebar-card">
+            <h3><i class="fa fa-bars"></i> Navigasi Materi</h3>
+            <nav class="nav-side">
+                <div class="side-item">
+                    <input type="checkbox" id="menu-materi" class="side-toggle" checked>
+                    <label for="menu-materi" class="side-parent">Materi Utama</label>
+                    <ul class="side-sub">
+                        <li><a href="pengertian.html" class="active"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a></li>
+                        <li><a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a></li>
+                        <li><a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a></li>
+                    </ul>
+                </div>
+                <div class="side-item">
+                    <input type="checkbox" id="menu-media" class="side-toggle">
+                    <label for="menu-media" class="side-parent">Media Belajar</label>
+                    <ul class="side-sub">
+                        <li style="margin-bottom:6px">
+                            <input type="checkbox" id="sub-video" class="sub-toggle">
+                            <label for="sub-video" class="sub-parent"><i class="fa fa-play-circle"></i> Video Tutorial</label>
+                            <ul class="side-sub-sub">
+                                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Lokal: Pengertian</a></li>
+                                <li><a href="video_lokal_2.html"><i class="fa fa-video"></i> Lokal: Operasi</a></li>
+                                <li><a href="video_yt_1.html"><i class="fab fa-youtube"></i> YouTube: Dasar</a></li>
+                                <li><a href="video_yt_2.html"><i class="fab fa-youtube"></i> YouTube: Perkalian</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="gambar.html"><i class="fa fa-image"></i> Gambar / Infografis</a></li>
+                        <li style="margin-bottom:6px">
+                            <input type="checkbox" id="sub-pdf" class="sub-toggle">
+                            <label for="sub-pdf" class="sub-parent"><i class="fa fa-file-pdf"></i> Modul &amp; LKPD</label>
+                            <ul class="side-sub-sub">
+                                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul (PDF)</a></li>
+                                <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD (PDF)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-item">
+                    <input type="checkbox" id="menu-evaluasi" class="side-toggle">
+                    <label for="menu-evaluasi" class="side-parent">Evaluasi &amp; Diskusi</label>
+                    <ul class="side-sub">
+                        <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li>
+                        <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="materi-utama">
+        <div class="content-header">
+            <i class="fa fa-book" style="font-size:2.2rem;color:var(--biru-unram)"></i>
+            <h1>Pengertian &amp; Ordo Matriks</h1>
+        </div>
+        <div class="content-body">
+            <div style="text-align:center;margin-bottom:28px">
+                <img src="file/img_real_world.png" alt="Ilustrasi Matriks"
+                     style="width:100%;max-width:560px">
+                <p style="font-size:0.88rem;color:#7f8c8d;margin-top:8px">
+                    Ilustrasi: penggunaan matriks dalam komputasi dan sains data.
+                </p>
+            </div>
+
+            <h3>Apa itu Matriks?</h3>
+            <p>Matriks adalah susunan bilangan, simbol, atau ekspresi yang disusun dalam baris (horizontal) dan kolom
+               (vertikal) dan ditempatkan di dalam tanda kurung. Digunakan dalam grafika komputer, kriptografi,
+               hingga kecerdasan buatan.</p>
+
+            <div class="soal-card">
+                <p><strong>Contoh Matriks A (2×3):</strong></p>
+                <div style="text-align:center;margin-top:10px">
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr)">
+                            <div class="matrix-cell">2</div><div class="matrix-cell">3</div><div class="matrix-cell">-1</div>
+                            <div class="matrix-cell">4</div><div class="matrix-cell">0</div><div class="matrix-cell">5</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Ordo (Ukuran) Matriks</h3>
+            <p>Ordo matriks dinyatakan sebagai <strong>m × n</strong>, di mana <em>m</em> = jumlah baris dan
+               <em>n</em> = jumlah kolom. Matriks A di atas berordo <strong>2 × 3</strong>.</p>
+
+            <h3>Jenis-jenis Matriks</h3>
+            <ul style="line-height:2">
+                <li><strong>Matriks Baris:</strong> Hanya satu baris (ordo 1×n).
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(4,1fr)">
+                            <div class="matrix-cell">1</div><div class="matrix-cell">5</div>
+                            <div class="matrix-cell">7</div><div class="matrix-cell">9</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </li>
+                <li><strong>Matriks Kolom:</strong> Hanya satu kolom (ordo m×1).</li>
+                <li><strong>Matriks Persegi:</strong> Jumlah baris = jumlah kolom (m = n).
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+                            <div class="matrix-cell">4</div><div class="matrix-cell">2</div>
+                            <div class="matrix-cell">1</div><div class="matrix-cell">3</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </li>
+                <li><strong>Matriks Identitas (I):</strong> Diagonal utama = 1, lainnya = 0.
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr)">
+                            <div class="matrix-cell cell-highlight-gold">1</div><div class="matrix-cell">0</div><div class="matrix-cell">0</div>
+                            <div class="matrix-cell">0</div><div class="matrix-cell cell-highlight-gold">1</div><div class="matrix-cell">0</div>
+                            <div class="matrix-cell">0</div><div class="matrix-cell">0</div><div class="matrix-cell cell-highlight-gold">1</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </li>
+            </ul>
+
+            <h3>Transpose Matriks</h3>
+            <p>Transpose dari matriks A (ditulis <strong>A<sup>T</sup></strong>) diperoleh dengan menukar baris menjadi kolom dan sebaliknya.</p>
+            <div class="matrix-equation">
+                <div style="text-align:center">
+                    <strong>A</strong><br>
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+                            <div class="matrix-cell cell-highlight-blue">1</div><div class="matrix-cell cell-highlight-blue">2</div>
+                            <div class="matrix-cell cell-highlight-red">3</div><div class="matrix-cell cell-highlight-red">4</div>
+                            <div class="matrix-cell cell-highlight-gold">5</div><div class="matrix-cell cell-highlight-gold">6</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </div>
+                <div class="equation-operator">&rarr;</div>
+                <div style="text-align:center">
+                    <strong>A<sup>T</sup></strong><br>
+                    <div class="matrix-container">
+                        <div class="matrix-bracket-left">[</div>
+                        <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr)">
+                            <div class="matrix-cell cell-highlight-blue">1</div><div class="matrix-cell cell-highlight-red">3</div><div class="matrix-cell cell-highlight-gold">5</div>
+                            <div class="matrix-cell cell-highlight-blue">2</div><div class="matrix-cell cell-highlight-red">4</div><div class="matrix-cell cell-highlight-gold">6</div>
+                        </div>
+                        <div class="matrix-bracket-right">]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SIDEBAR KANAN -->
+    <aside class="sidebar-kanan">
+        <div class="sidebar-card">
+            <h3><i class="fa fa-info-circle"></i> Info: Ordo</h3>
+            <div style="font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.9)">
+                <p style="margin-bottom:8px">Ordo ditulis sebagai <strong>m &times; n</strong></p>
+                <p style="margin-bottom:8px"><strong>m</strong> = jumlah baris (horizontal)</p>
+                <p><strong>n</strong> = jumlah kolom (vertikal)</p>
+            </div>
+        </div>
+        <div class="sidebar-card">
+            <h3><i class="fa fa-exchange-alt"></i> Transpose</h3>
+            <div style="font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.9)">
+                <p>Mengubah baris menjadi kolom, ditulis <strong>A<sup>T</sup></strong>.</p>
+                <p style="margin-top:8px">Jika A berordo m×n, maka A<sup>T</sup> berordo <strong>n×m</strong>.</p>
+            </div>
+        </div>
+        <div class="sidebar-card">
+            <h3><i class="fa fa-lightbulb"></i> Tahukah Kamu?</h3>
+            <div style="font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.9)">
+                <p>Matriks digunakan dalam <strong>machine learning</strong> untuk merepresentasikan data pelatihan dan transformasi fitur.</p>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<footer id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <img src="file/logo_unram.png" alt="Logo UNRAM" style="height:38px">
+                <h4 style="margin-bottom:0;color:var(--emas)">MatriksEdu</h4>
+            </div>
+            <p>Media Pembelajaran Matematika Interaktif<br>FKIP Universitas Mataram.</p>
+            <div class="social-links">
+                <a href="https://wa.me/6283894967249" class="social-icon" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/sitikholilahagustia" class="social-icon" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@kholilah_23" class="social-icon" title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/share/17bgmoMnb4/" class="social-icon" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="beranda.html"><i class="fa fa-home"></i> Beranda</a></li>
+                <li><a href="pengertian.html"><i class="fa fa-book"></i> Materi Matriks</a></li>
+                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Video Belajar</a></li>
+                <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li>
+                <li><a href="profil.html"><i class="fa fa-user"></i> Profil</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Link Terkait</h4>
+            <ul>
+                <li><a href="https://unram.ac.id" target="_blank"><i class="fa fa-globe"></i> Website UNRAM</a></li>
+                <li><a href="https://fkip.unram.ac.id" target="_blank"><i class="fa fa-university"></i> FKIP UNRAM</a></li>
+                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul Matriks</a></li>
+                <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Matriks</a></li>
+                <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 MatriksEdu &mdash; FKIP Universitas Mataram.</div>
+</footer>
+</body>
+</html>

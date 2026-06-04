@@ -1,0 +1,1329 @@
+/* =============================================
+   MatriksEdu — style.css
+   Murni HTML & CSS (Tanpa JavaScript)
+   Warna: #003399 (menu), #112233 (footer), #ecf0f1 (latar), #1a5276 (sidebar kiri), #154360 (sidebar kanan)
+   ============================================= */
+
+/* Mengimpor font Google: Playfair Display untuk judul, Source Sans 3 untuk teks isi */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+/* ======================================================
+   VARIABEL WARNA (Design System)
+   Mendefinisikan semua warna utama website agar mudah diubah
+   Memenuhi aturan: minimal 4 warna (latar, tulisan, menu, footer, sidebar kiri & kanan)
+   ====================================================== */
+:root {
+    --biru-unram:    #003399; /* Warna menu / header */
+    --biru-tua:      #134e6f; /* Variasi warna biru yang lebih gelap */
+    --biru-midnight: #112233; /* Warna gelap untuk background footer */
+    --emas:          #D4AF37; /* Warna emas sebagai penanda aktif/aksen penting */
+    --emas-muda:     #f1c40f; /* Warna kuning emas cerah untuk hover aksen */
+    --putih:         #f8f9fa; /* Latar belakang utama pada area konten */
+    --putih-bersih:  #ffffff; /* Warna putih murni untuk kartu/box */
+    --abu-gelap:     #2c3e50; /* Warna abu-abu gelap untuk keterbacaan teks utama */
+    --abu-muda:      #ecf0f1; /* Warna abu-abu terang untuk latar belakang dasar body */
+    --sidebar-kiri:  #1a3a5c; /* Warna latar belakang sidebar kiri (biru gelap) */
+    --sidebar-kanan: #1a5c4a; /* Warna latar belakang sidebar kanan (hijau gelap) */
+    --shadow-soft:   0 10px 30px rgba(0,51,153,0.1); /* Bayangan lembut bertema biru unram */
+    --shadow-strong: 0 15px 45px rgba(0,0,0,0.2); /* Bayangan gelap yang tegas untuk modal/card */
+    --transition:    all 0.3s cubic-bezier(0.4,0,0.2,1); /* Durasi dan kurva efek transisi hover */
+}
+
+/* Reset CSS: menghapus margin dan padding bawaan browser agar tampilan konsisten di semua browser */
+* {
+    margin: 0;          /* Menghapus margin bawaan browser pada semua elemen */
+    padding: 0;         /* Menghapus padding bawaan browser pada semua elemen */
+    box-sizing: border-box; /* Membuat kalkulasi lebar elemen mencakup padding dan border */
+}
+
+/* Pengaturan dasar body: font, warna latar (background), warna tulisan, dan mencegah scroll horizontal */
+body {
+    font-family: 'Source Sans 3', sans-serif; /* Menggunakan font 'Source Sans 3' sebagai font utama */
+    background-color: var(--abu-muda);        /* Mengatur warna latar belakang halaman web */
+    color: var(--abu-gelap);                  /* Mengatur warna teks utama halaman web */
+    line-height: 1.6;                         /* Mengatur jarak antar baris teks sebesar 1.6 */
+    overflow-x: hidden;                       /* Menyembunyikan scrollbar horizontal jika konten meluap */
+}
+
+/* ======================================================
+   ANIMASI KEYFRAMES
+   Mendefinisikan animasi CSS yang digunakan di seluruh halaman
+   ====================================================== */
+/* KEYFRAMES */
+
+/* Animasi elemen masuk dari bawah ke atas */
+@keyframes slideInUp {
+    from {
+        opacity: 0;                   /* Mulai dengan elemen transparan sepenuhnya */
+        transform: translateY(40px);  /* Posisi awal digeser ke bawah sejauh 40px */
+    }
+    to {
+        opacity: 1;                   /* Berakhir dengan elemen muncul penuh */
+        transform: translateY(0);     /* Kembali ke posisi semula */
+    }
+}
+
+/* Animasi elemen muncul perlahan */
+@keyframes fadeIn {
+    from { opacity: 0; } /* Mulai dengan elemen transparan */
+    to { opacity: 1; }   /* Berakhir dengan elemen terlihat penuh */
+}
+
+/* Animasi elemen membesar dari kecil */
+@keyframes scaleUp {
+    from {
+        transform: scale(0.9); /* Mulai dengan ukuran elemen diperkecil ke 90% */
+        opacity: 0;            /* Elemen tidak terlihat di awal */
+    }
+    to {
+        transform: scale(1);   /* Kembali ke skala normal 100% */
+        opacity: 1;            /* Terlihat penuh */
+    }
+}
+
+/* Animasi gambar mengambang naik-turun */
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0); }   /* Posisi normal pada awal dan akhir animasi */
+    50% { transform: translateY(-8px); }     /* Elemen naik ke atas sejauh 8px pada pertengahan animasi */
+}
+
+/* Animasi efek cahaya berdenyut pada elemen */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); } /* Bayangan emas rapat di awal dan akhir */
+    70% { box-shadow: 0 0 15px 10px rgba(212,175,55,0); }   /* Bayangan menyebar keluar lalu menghilang */
+}
+
+/* ==================== HALAMAN LOGIN ====================
+   Mengatur tampilan halaman login dengan latar gradien biru
+   ======================================================== */
+
+/* Kontainer fullscreen halaman login dengan latar gradient biru UNRAM */
+.login-container {
+    height: 100vh;           /* Mengatur tinggi kontainer login sebesar tinggi layar penuh */
+    display: flex;           /* Mengaktifkan sistem tata letak flexbox */
+    justify-content: center; /* Meratakan konten di tengah secara horizontal */
+    align-items: center;     /* Meratakan konten di tengah secara vertikal */
+    background: linear-gradient(135deg, var(--biru-unram) 0%, var(--biru-tua) 100%); /* Latar belakang gradien miring */
+    position: relative;      /* Membuat elemen menjadi acuan posisi elemen absolut di dalamnya */
+    overflow: hidden;        /* Menyembunyikan elemen ornamen yang keluar dari batas layar */
+}
+
+/* Dekorasi lingkaran transparan di halaman login */
+.login-container::before {
+    content: '';             /* Wajib disertakan agar elemen pseudo-element terbentuk */
+    position: absolute;      /* Menempatkan elemen secara bebas sesuai koordinat tertentu */
+    width: 600px;            /* Mengatur lebar lingkaran */
+    height: 600px;           /* Mengatur tinggi lingkaran */
+    background: rgba(255,255,255,0.03); /* Latar belakang putih dengan transparansi tinggi (3%) */
+    border-radius: 50%;      /* Membuat bentuk kotak menjadi lingkaran sempurna */
+    top: -200px;             /* Koordinat lingkaran di bagian atas */
+    left: -100px;            /* Koordinat lingkaran di bagian kiri */
+}
+
+/* Kotak/kartu formulir login di tengah layar */
+.login-card {
+    background: var(--putih-bersih);    /* Latar belakang kartu berwarna putih murni */
+    padding: 50px 40px;                 /* Jarak padding dalam kartu */
+    border-radius: 24px;                /* Sudut kartu dibuat bulat melengkung */
+    box-shadow: var(--shadow-strong);   /* Memberikan efek bayangan tebal di bawah kartu */
+    width: 100%;                        /* Lebar kartu responsif mengikuti wadah */
+    max-width: 420px;                   /* Batas lebar maksimum kartu sebesar 420px */
+    text-align: center;                 /* Perataan teks di tengah kartu */
+    z-index: 10;                        /* Memastikan kartu berada di atas ornamen dekorasi */
+    animation: scaleUp 0.8s ease;       /* Menerapkan animasi scaleUp saat halaman dimuat */
+}
+
+/* Logo UNRAM di halaman login, berputar saat di-hover */
+.login-logo {
+    width: 100px;              /* Mengatur lebar logo */
+    margin: 0 auto 20px;       /* Jarak bawah logo 20px dan rata tengah secara horizontal */
+    transition: var(--transition); /* Memberi efek transisi halus saat mengalami perubahan */
+}
+
+/* Efek berputar sedikit dan membesar saat mouse berada di atas logo */
+.login-logo:hover {
+    transform: rotate(10deg) scale(1.1); /* Logo diputar 10 derajat dan dibesarkan 1.1x lipat */
+}
+
+/* Judul MatriksEdu pada kartu login */
+.login-card h1 {
+    font-family: 'Playfair Display', serif; /* Font judul menggunakan font bergaya serif klasik */
+    color: var(--biru-unram);               /* Warna judul biru khas unram */
+    font-size: 2rem;                        /* Ukuran teks sebesar 2rem */
+    margin-bottom: 5px;                     /* Jarak batas bawah judul 5px */
+}
+
+/* Grup input (label + field) pada form login */
+.form-group {
+    margin-bottom: 20px; /* Jarak batas bawah antar grup input sebesar 20px */
+    text-align: left;    /* Teks label dan input diratakan ke kiri */
+}
+
+/* Label penunjuk input */
+.form-group label {
+    display: block;             /* Mengatur label agar tampil sebagai elemen blok (ganti baris) */
+    font-weight: 600;           /* Ketebalan font tebal/semi-bold */
+    margin-bottom: 8px;         /* Jarak bawah antara label dengan kolom input */
+    font-size: 0.85rem;         /* Ukuran teks label 0.85rem */
+    color: var(--biru-unram);   /* Warna teks label menggunakan biru unram */
+}
+
+/* Field input teks pada form login */
+.form-group input {
+    width: 100%;                /* Lebar input memenuhi 100% wadah */
+    padding: 12px 15px;         /* Jarak spasi di dalam kolom input */
+    border: 2px solid #ddd;     /* Border abu-abu tipis sebesar 2px */
+    border-radius: 12px;        /* Sudut kolom input dibuat membulat */
+    outline: none;              /* Menghilangkan border default bawaan browser saat aktif */
+    transition: var(--transition); /* Efek transisi halus saat input difokuskan */
+}
+
+/* Border emas saat input difokuskan */
+.form-group input:focus {
+    border-color: var(--emas);               /* Mengubah warna border menjadi emas saat aktif */
+    box-shadow: 0 0 10px rgba(212,175,55,0.2); /* Efek cahaya keemasan lembut di sekeliling input */
+}
+
+/* Tombol Login */
+.btn-login {
+    display: block;             /* Menjadikan tombol sebagai elemen blok (lebar penuh) */
+    width: 100%;                /* Lebar tombol 100% */
+    padding: 14px;              /* Spasi atas dan bawah tombol sebesar 14px */
+    background: var(--biru-unram); /* Warna latar tombol menggunakan biru unram */
+    color: white;               /* Warna tulisan tombol putih */
+    text-decoration: none;      /* Menghilangkan garis bawah pada tag link (a) */
+    border-radius: 12px;        /* Membuat sudut tombol membulat */
+    font-weight: 700;           /* Ketebalan tulisan tebal (bold) */
+    text-transform: uppercase;  /* Mengubah semua huruf menjadi huruf kapital */
+    letter-spacing: 1px;        /* Jarak antar huruf sebesar 1px */
+    transition: var(--transition); /* Efek transisi saat tombol di-hover */
+    box-shadow: 0 5px 15px rgba(0,51,153,0.3); /* Bayangan biru transparan di bawah tombol */
+}
+
+/* Efek hover pada tombol login */
+.btn-login:hover {
+    background: var(--emas);    /* Mengubah warna latar menjadi emas saat kursor di atasnya */
+    color: var(--biru-tua);     /* Mengubah warna teks menjadi biru tua */
+    transform: translateY(-3px); /* Memberikan efek tombol terangkat ke atas sejauh 3px */
+}
+
+/* ==================== HEADER / MENU ATAS ==================== */
+header {
+    background: var(--biru-unram);      /* Latar belakang header berwarna biru unram */
+    color: white;                       /* Warna teks di header putih */
+    padding: 0 40px;                    /* Jarak spasi kanan-kiri di dalam header sebesar 40px */
+    height: 75px;                       /* Mengatur tinggi tetap header sebesar 75px */
+    display: flex;                      /* Menggunakan flexbox layout */
+    justify-content: space-between;     /* Logo di kiri, menu navigasi di kanan */
+    align-items: center;                /* Meratakan logo dan menu secara vertikal di tengah */
+    position: sticky;                   /* Menjaga header tetap melayang di atas saat halaman di-scroll */
+    top: 0;                             /* Batas atas melayang di koordinat 0 */
+    z-index: 1000;                      /* Memastikan header berada di lapisan paling atas */
+    box-shadow: 0 2px 15px rgba(0,0,0,0.25); /* Efek bayangan gelap tipis di bawah header */
+}
+
+/* Brand/Logo di header */
+.header-brand {
+    display: flex;              /* Menyusun logo dan teks secara sejajar (horisontal) */
+    align-items: center;        /* Rata tengah secara vertikal */
+    gap: 12px;                  /* Jarak celah antara logo dan teks brand */
+    text-decoration: none;      /* Menghilangkan garis bawah link brand */
+    color: white;               /* Warna teks brand putih */
+}
+
+/* Logo UNRAM di header */
+.header-brand img {
+    height: 48px;               /* Mengatur tinggi logo di header sebesar 48px */
+    transition: var(--transition); /* Transisi efek hover */
+}
+
+/* Hover logo UNRAM di header */
+.header-brand img:hover {
+    transform: rotate(8deg) scale(1.05); /* Memutar logo 8 derajat dan memperbesar sedikit */
+}
+
+/* Judul Aplikasi Brand */
+.brand-text h2 {
+    font-family: 'Playfair Display', serif; /* Font serif klasik untuk identitas nama aplikasi */
+    font-size: 1.2rem;                      /* Ukuran judul brand */
+}
+
+/* Sub-teks universitas */
+.brand-text span {
+    font-size: 0.7rem;          /* Ukuran font universitas lebih kecil */
+    letter-spacing: 1px;        /* Jarak antar huruf 1px */
+    opacity: 0.8;               /* Sedikit transparan */
+}
+
+/* Nav atas */
+.nav-top ul {
+    list-style: none;           /* Menghilangkan poin bulat daftar */
+    display: flex;              /* Menyusun menu secara mendatar (flexbox) */
+    gap: 4px;                   /* Jarak tipis antar menu */
+    height: 75px;               /* Tinggi daftar menu menyesuaikan header */
+    align-items: center;        /* Meratakan menu secara vertikal di tengah */
+}
+
+/* Wadah item menu */
+.nav-item {
+    position: relative;         /* Sebagai acuan posisi absolut dropdown menu (submenu) */
+    height: 75px;               /* Tinggi menu item setinggi header */
+    display: flex;              /* Menggunakan flexbox */
+    align-items: center;        /* Rata tengah vertikal */
+}
+
+/* Tombol Link Menu */
+.nav-link {
+    color: white;               /* Warna teks link menu putih */
+    text-decoration: none;      /* Tanpa garis bawah */
+    padding: 10px 16px;         /* Spasi area klik menu */
+    font-weight: 600;           /* Ketebalan font semi-bold */
+    font-size: 0.9rem;          /* Ukuran teks menu */
+    border-radius: 8px;         /* Sudut latar belakang menu membulat */
+    transition: var(--transition); /* Transisi perubahan warna latar */
+    position: relative;         /* Sebagai acuan garis animasi bawah link */
+}
+
+/* Efek hover link menu */
+.nav-link:hover {
+    background: rgba(255,255,255,0.15); /* Latar belakang putih transparan (15%) saat di-hover */
+}
+
+/* Garis bawah animasi link */
+.nav-link::after {
+    content: '';                /* Elemen kosong untuk garis */
+    position: absolute;         /* Posisi garis absolut di bawah tombol */
+    width: 0;                   /* Lebar awal 0 agar tidak terlihat */
+    height: 3px;                /* Ketebalan garis 3px */
+    background: var(--emas);    /* Warna garis emas */
+    bottom: 0;                  /* Menempel di bagian bawah link */
+    left: 50%;                  /* Mulai dari posisi tengah */
+    transform: translateX(-50%); /* Menjaga titik pusat garis tepat di tengah */
+    transition: width 0.3s ease; /* Durasi animasi pemanjangan garis */
+}
+
+/* Hover link menu memicu pemanjangan garis */
+.nav-link:hover::after {
+    width: 80%;                 /* Lebar garis meluas menjadi 80% dari lebar link */
+}
+
+/* DROPDOWN SUBMENU ATAS (CSS only, hover) */
+.submenu {
+    position: absolute;         /* Menempatkan submenu menggantung tepat di bawah menu utama */
+    top: 75px;                  /* Menggantung di bawah batas header (75px) */
+    left: 0;                    /* Rata kiri dengan tombol menu utama */
+    background: white;          /* Latar belakang submenu putih murni */
+    min-width: 230px;           /* Lebar minimum submenu sebesar 230px */
+    border-radius: 0 0 14px 14px; /* Sudut bawah dibuat bulat melengkung */
+    box-shadow: var(--shadow-strong); /* Bayangan gelap di bawah submenu */
+    display: none;              /* Tersembunyi secara default */
+    flex-direction: column;     /* Menyusun item submenu secara vertikal */
+    overflow: hidden;           /* Mencegah item submenu keluar dari rounded corner */
+    animation: fadeIn 0.25s ease; /* Animasi kemunculan lembut */
+    border-top: 3px solid var(--emas); /* Garis aksen emas di bagian atas submenu */
+}
+
+/* Memunculkan submenu saat menu utama di-hover */
+.nav-item:hover .submenu {
+    display: flex;              /* Mengubah display menjadi flex (terlihat) */
+}
+
+/* Link di dalam submenu */
+.submenu a {
+    color: var(--abu-gelap);    /* Warna teks abu-abu gelap */
+    padding: 11px 20px;         /* Spasi dalam submenu item */
+    text-decoration: none;      /* Tanpa garis bawah */
+    font-size: 0.88rem;         /* Ukuran teks submenu */
+    border-bottom: 1px solid #f0f0f0; /* Garis pembatas tipis antar link */
+    transition: var(--transition); /* Transisi efek geser dan warna */
+    display: flex;              /* Menyusun ikon dan teks link secara sejajar */
+    align-items: center;        /* Rata tengah vertikal */
+    gap: 10px;                  /* Jarak celah antara ikon dan teks */
+}
+
+/* Hover link submenu */
+.submenu a:hover {
+    background: #f0f4ff;        /* Mengubah latar menjadi biru muda terang */
+    color: var(--biru-unram);   /* Mengubah warna teks menjadi biru unram */
+    padding-left: 26px;         /* Geser teks ke kanan sedikit sebesar 6px (dari 20px ke 26px) */
+}
+
+/* Menghilangkan border bawah pada item paling akhir di submenu */
+.submenu a:last-child {
+    border-bottom: none;
+}
+
+/* ==================== LAYOUT TIGA KOLOM ==================== */
+.main-wrapper {
+    display: grid;              /* Menggunakan sistem tata letak CSS Grid */
+    grid-template-columns: 230px 1fr 220px; /* Kolom 1 (sidebar kiri) 230px, Kolom 2 (tengah) fleksibel, Kolom 3 (kanan) 220px */
+    grid-template-areas: "sidebar-kiri content sidebar-kanan"; /* Penamaan area grid untuk layout 3 kolom */
+    gap: 20px;                  /* Jarak celah antar kolom sebesar 20px */
+    padding: 20px 25px;         /* Spasi dalam pembungkus utama */
+    max-width: 1500px;          /* Batas lebar maksimum pembungkus */
+    margin: 0 auto;             /* Rata tengah secara horizontal */
+    min-height: calc(100vh - 155px); /* Menjamin tinggi minimal wrapper agar footer berada di bawah */
+}
+
+/* Menempatkan elemen ke area grid sidebar-kiri */
+.sidebar-kiri {
+    grid-area: sidebar-kiri;
+    display: flex;              /* Menggunakan layout flexbox */
+    flex-direction: column;     /* Menyusun isi sidebar secara vertikal */
+    gap: 12px;                  /* Jarak antar kartu di sidebar kiri */
+}
+
+/* Kolom Konten Tengah */
+.materi-utama {
+    grid-area: content;         /* Menempatkan elemen ke area grid content */
+    background: var(--putih-bersih); /* Latar belakang putih bersih */
+    padding: 35px;              /* Spasi dalam area konten sebesar 35px */
+    border-radius: 18px;        /* Sudut area konten membulat */
+    box-shadow: var(--shadow-soft); /* Bayangan lembut */
+    animation: slideInUp 0.7s ease; /* Efek transisi masuk dari bawah saat halaman dimuat */
+    min-height: 600px;          /* Tinggi minimal kolom konten tengah */
+}
+
+/* Menempatkan elemen ke area grid sidebar-kanan */
+.sidebar-kanan {
+    grid-area: sidebar-kanan;
+    display: flex;              /* Menggunakan layout flexbox */
+    flex-direction: column;     /* Menyusun isi secara vertikal */
+    gap: 12px;                  /* Jarak celah antar kartu */
+}
+
+/* SIDEBAR KIRI — warna berbeda */
+.sidebar-kiri .sidebar-card {
+    background: var(--sidebar-kiri); /* Latar belakang sidebar kiri berwarna biru tua khas */
+    color: white;                   /* Warna teks di sidebar kiri putih */
+    padding: 16px;                  /* Spasi dalam kartu sidebar */
+    border-radius: 14px;            /* Sudut kartu dibuat bulat */
+    box-shadow: var(--shadow-soft); /* Efek bayangan lembut */
+    transition: var(--transition);  /* Transisi efek hover terangkat */
+    animation: fadeIn 1s ease;      /* Efek pemunculan lembut */
+}
+
+/* Hover kartu di sidebar kiri */
+.sidebar-kiri .sidebar-card:hover {
+    transform: translateY(-4px);    /* Kartu terangkat ke atas sejauh 4px */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Efek bayangan diperjelas saat terangkat */
+}
+
+/* SIDEBAR KANAN — warna berbeda */
+.sidebar-kanan .sidebar-card {
+    background: var(--sidebar-kanan); /* Latar belakang sidebar kanan berwarna hijau tua khas */
+    color: white;                    /* Warna teks putih */
+    padding: 16px;                   /* Spasi dalam kartu */
+    border-radius: 14px;             /* Sudut kartu bulat */
+    box-shadow: var(--shadow-soft);  /* Efek bayangan lembut */
+    transition: var(--transition);   /* Transisi efek hover */
+    animation: fadeIn 1s ease;       /* Efek pemunculan lembut */
+}
+
+/* Hover kartu di sidebar kanan */
+.sidebar-kanan .sidebar-card:hover {
+    transform: translateY(-4px);    /* Terangkat ke atas 4px */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Bayangan menebal */
+}
+
+/* Judul Kartu Sidebar */
+.sidebar-card h3 {
+    font-family: 'Playfair Display', serif; /* Font judul khas serif */
+    font-size: 0.88rem;                     /* Ukuran tulisan judul */
+    color: var(--emas);                     /* Warna judul kartu emas */
+    margin-bottom: 12px;                    /* Jarak batas bawah judul */
+    text-transform: uppercase;              /* Kapitalisasi penuh */
+    letter-spacing: 0.5px;                  /* Jarak antar huruf */
+    border-bottom: 2px solid rgba(212,175,55,0.35); /* Garis bawah dekoratif emas transparan */
+    padding-bottom: 8px;                    /* Jarak batas bawah tulisan ke garis */
+}
+
+/* MENU KIRI — accordion CSS only */
+.side-item {
+    margin-bottom: 14px; /* Jarak batas bawah antar item menu */
+}
+
+/* Menyembunyikan input checkbox bawaan agar tidak terlihat di navigasi */
+.side-toggle {
+    display: none;
+}
+
+/* Label menu utama (induk) di sidebar */
+.side-parent {
+    font-weight: 700;           /* Teks tebal */
+    display: flex;              /* Menggunakan flexbox layout */
+    justify-content: space-between; /* Judul di kiri, ikon akordion di kanan */
+    align-items: center;        /* Rata tengah secara vertikal */
+    padding: 8px 0;             /* Spasi atas bawah */
+    color: var(--emas);         /* Warna teks emas */
+    font-size: 0.83rem;         /* Ukuran teks */
+    text-transform: uppercase;  /* Kapitalisasi penuh */
+    letter-spacing: 0.5px;      /* Jarak antar huruf */
+    margin-bottom: 4px;         /* Jarak ke submenu anak */
+    cursor: pointer;            /* Mengubah pointer menjadi kursor klik */
+    user-select: none;          /* Mencegah teks terpilih secara tidak sengaja saat diklik */
+}
+
+/* Penambahan ikon panah bawah (Font Awesome) menggunakan pseudo-element ::after */
+.side-parent::after {
+    content: '\f107';               /* Kode ikon fa-chevron-down */
+    font-family: 'Font Awesome 6 Free'; /* Library font ikon */
+    font-weight: 900;               /* Ketebalan ikon */
+    font-size: 0.8rem;              /* Ukuran ikon */
+    transition: transform 0.3s ease; /* Kecepatan putaran arah panah */
+}
+
+/* Memutar ikon panah bawah menjadi panah atas saat checkbox di-check */
+.side-toggle:checked + .side-parent::after {
+    transform: rotate(-180deg);
+}
+
+/* Daftar submenu anak di sidebar */
+.side-sub {
+    list-style: none;           /* Tanpa poin bulat */
+    padding-left: 0;            /* Menghapus padding kiri bawaan */
+    max-height: 0;              /* Tertutup secara default (tinggi 0) */
+    overflow: hidden;           /* Menyembunyikan teks menu anak jika tingginya 0 */
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); /* Transisi pembukaan menu yang mulus */
+}
+
+/* Membuka submenu (tinggi penuh) saat checkbox dalam keadaan di-check */
+.side-toggle:checked ~ .side-sub {
+    max-height: 600px; /* Batas tinggi pembukaan submenu */
+}
+
+/* Jarak batas bawah tiap submenu */
+.side-sub li {
+    margin-bottom: 4px;
+}
+
+/* Desain tombol link submenu di sidebar */
+.side-sub li a {
+    color: rgba(255,255,255,0.85); /* Warna teks putih semi-transparan */
+    text-decoration: none;      /* Tanpa garis bawah */
+    font-size: 0.83rem;         /* Ukuran font */
+    display: flex;              /* Ikon dan teks sejajar */
+    align-items: center;        /* Rata tengah vertikal */
+    padding: 7px 11px;          /* Jarak klik link */
+    border-radius: 8px;         /* Sudut link membulat */
+    transition: var(--transition); /* Efek transisi hover */
+    background: rgba(255,255,255,0.06); /* Warna latar abu-abu gelap transparan tipis */
+}
+
+/* Penataan ikon di depan teks link submenu */
+.side-sub li a i {
+    margin-right: 9px;          /* Jarak kanan ke teks */
+    width: 18px;                /* Lebar tetap agar semua ikon sejajar rapi */
+    text-align: center;         /* Menjaga ikon rata tengah di dalam lebarnya */
+    transition: var(--transition); /* Transisi efek hover */
+}
+
+/* Hover link submenu */
+.side-sub li a:hover {
+    color: var(--emas);                     /* Warna tulisan berubah menjadi emas */
+    background: rgba(255,255,255,0.18);      /* Latar belakang diperjelas */
+    transform: translateX(5px);             /* Efek bergeser ke kanan 5px */
+}
+
+/* Efek hover pada ikon submenu */
+.side-sub li a:hover i {
+    transform: scale(1.2);      /* Ikon membesar 1.2x */
+    color: var(--emas);         /* Warna ikon berubah menjadi emas */
+}
+
+/* Style penanda link submenu halaman aktif */
+.side-sub li a.active {
+    background: var(--emas);    /* Latar belakang berubah penuh menjadi warna emas */
+    color: #1a3a5c;             /* Warna tulisan berubah menjadi biru gelap */
+    font-weight: 700;           /* Ketebalan font dibuat tebal */
+}
+
+/* Sub-submenu level 3 (misal di bagian Video/PDF) */
+.sub-toggle {
+    display: none;              /* Menyembunyikan checkbox kontrol level 3 */
+}
+
+/* Desain induk submenu level 3 */
+.sub-parent {
+    cursor: pointer;            /* Pointer klik */
+    user-select: none;          /* Mencegah teks terseleksi */
+    display: flex;              /* Menyusun sejajar horisontal */
+    justify-content: space-between; /* Judul di kiri, panah di kanan */
+    align-items: center;        /* Rata tengah vertikal */
+    padding: 7px 11px;          /* Spasi */
+    font-size: 0.83rem;         /* Ukuran teks */
+    color: rgba(255,255,255,0.88); /* Warna putih transparan */
+    background: rgba(255,255,255,0.06); /* Latar transparan */
+    border-radius: 8px;         /* Sudut membulat */
+    margin-bottom: 4px;         /* Jarak bawah */
+    transition: var(--transition); /* Transisi hover */
+}
+
+/* Hover induk submenu level 3 */
+.sub-parent:hover {
+    background: rgba(255,255,255,0.16); /* Latar lebih terang */
+    color: var(--emas);                 /* Warna teks emas */
+}
+
+/* Ikon depan level 3 */
+.sub-parent i {
+    margin-right: 9px;
+}
+
+/* Pseudo-element ikon panah di level 3 */
+.sub-parent::after {
+    content: '\f107';               /* Ikon panah bawah */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+/* Putar panah level 3 saat aktif */
+.sub-toggle:checked + .sub-parent::after {
+    transform: rotate(-180deg);
+}
+
+/* Wadah sub-submenu level 3 */
+.side-sub-sub {
+    max-height: 0;              /* Tertutup (tinggi 0) */
+    overflow: hidden;           /* Sembunyikan konten meluap */
+    list-style: none;           /* Tanpa bullet */
+    padding-left: 14px;         /* Geser teks ke kanan sedikit untuk indentasi bertingkat */
+    transition: max-height 0.3s ease; /* Transisi pembukaan submenu */
+}
+
+/* Buka submenu level 3 saat checkbox di-check */
+.sub-toggle:checked ~ .side-sub-sub {
+    max-height: 300px;
+}
+
+/* Link di sub-submenu level 3 */
+.side-sub-sub li a {
+    font-size: 0.78rem;         /* Ukuran teks lebih kecil */
+    padding: 6px 10px;          /* Jarak padding lebih rapat */
+    background: rgba(255,255,255,0.03); /* Latar belakang lebih gelap transparan */
+}
+
+/* ==================== KONTEN UTAMA ==================== */
+
+/* Desain Header judul artikel di area konten utama */
+.content-header {
+    border-bottom: 4px solid var(--biru-unram); /* Garis bawah biru tebal 4px */
+    padding-bottom: 14px;       /* Jarak spasi tulisan ke garis pembatas */
+    margin-bottom: 24px;        /* Jarak batas bawah ke isi artikel */
+    display: flex;              /* Menyusun ikon judul dan teks judul sejajar */
+    align-items: center;        /* Rata tengah vertikal */
+    gap: 14px;                  /* Celah spasi antara ikon dan judul */
+}
+
+/* Judul Utama */
+.content-header h1 {
+    font-family: 'Playfair Display', serif; /* Serif klasik */
+    font-size: 2rem;                        /* Ukuran teks */
+    color: var(--biru-unram);               /* Warna biru unram */
+}
+
+/* Sub-judul di dalam artikel */
+.content-body h3 {
+    font-size: 1.25rem;         /* Ukuran teks sub-judul */
+    color: var(--biru-unram);   /* Warna biru unram */
+    margin: 24px 0 10px;        /* Margin atas 24px, bawah 10px */
+    animation: slideInUp 0.5s ease backwards; /* Efek transisi berurutan dari bawah */
+}
+
+/* Paragraf dan list di artikel */
+.content-body p, .content-body ul {
+    margin-bottom: 14px;        /* Jarak batas bawah antar paragraf */
+    animation: slideInUp 0.5s ease 0.15s backwards; /* Efek transisi masuk dengan delay 0.15s */
+}
+
+/* Penataan list deskripsi di artikel */
+.content-body ul {
+    padding-left: 22px;         /* Indentasi list bullet */
+    line-height: 1.9;           /* Jarak baris list lebih lebar */
+}
+
+/* Gambar infografis/ilustrasi di dalam artikel */
+.content-body img {
+    max-width: 100%;            /* Menjaga lebar gambar agar responsif tidak keluar wadah */
+    border-radius: 14px;        /* Sudut gambar dibuat membulat */
+    box-shadow: var(--shadow-soft); /* Bayangan lembut */
+    animation: floatImage 4s ease-in-out infinite; /* Efek melayang perlahan naik turun berulang-ulang */
+}
+
+/* Efek hover pada gambar di artikel */
+.content-body img:hover {
+    transform: scale(1.02);     /* Gambar membesar sedikit 1.02x saat disorot */
+}
+
+/* Kartu Info / Kartu Soal berwarna biru muda */
+.soal-card {
+    background: #f0f7ff;                        /* Warna latar biru muda terang */
+    border-left: 5px solid var(--biru-unram);   /* Aksen garis pembatas kiri berwarna biru unram tebal */
+    padding: 22px;                              /* Spasi di dalam kartu */
+    margin-bottom: 18px;                        /* Jarak batas bawah kartu */
+    border-radius: 0 12px 12px 0;               /* Sudut kanan atas dan kanan bawah dibuat bulat */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi efek hover */
+}
+
+/* Hover kartu info */
+.soal-card:hover {
+    transform: translateY(-6px);                /* Kartu terangkat ke atas 6px */
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);    /* Bayangan abu-abu lembut di bawah kartu */
+}
+
+/* Matrix Visualizer */
+
+/* Kontainer pembungkus matriks matematika */
+.matrix-container {
+    display: inline-flex;       /* Mengalir sejajar teks (inline) dengan sistem flexbox */
+    align-items: center;        /* Rata tengah vertikal */
+    justify-content: center;    /* Rata tengah horisontal */
+    margin: 10px;               /* Jarak batas luar di sekeliling matriks */
+    vertical-align: middle;     /* Penyesuaian sejajar tengah teks */
+}
+
+/* Kurung siku kiri dan kanan visualisasi matriks */
+.matrix-bracket-left, .matrix-bracket-right {
+    font-size: 3rem;            /* Ukuran kurung siku besar */
+    font-weight: 300;           /* Garis kurung tipis */
+    color: var(--biru-unram);   /* Warna kurung siku biru */
+    transform: scaleY(1.2);     /* Merenggangkan tinggi kurung siku secara vertikal */
+    display: flex;              /* Flexbox */
+    align-items: center;        /* Rata tengah */
+}
+
+/* Susunan grid angka di dalam matriks */
+.matrix-grid {
+    display: grid;              /* Mengaktifkan sistem layout CSS Grid */
+    gap: 10px 20px;             /* Jarak antar sel: 10px atas-bawah, 20px kanan-kiri */
+    padding: 0 10px;            /* Jarak spasi dalam antara kurung siku dengan angka */
+    text-align: center;         /* Angka diratakan di tengah sel */
+}
+
+/* Tiap kotak sel angka di dalam matriks */
+.matrix-cell {
+    font-family: 'Courier New', monospace; /* Font monospace agar lebar karakter angka seimbang */
+    font-size: 1.1rem;                     /* Ukuran angka */
+    font-weight: 600;                      /* Tebal angka */
+    padding: 5px 10px;                     /* Spasi */
+    border-radius: 5px;                    /* Sudut sel membulat */
+    transition: all 0.3s ease;             /* Transisi efek hover */
+    min-width: 28px;                       /* Menjamin sel memiliki lebar minimal */
+}
+
+/* Hover sel angka matriks */
+.matrix-cell:hover {
+    background-color: var(--emas); /* Latar belakang sel berubah menjadi warna emas */
+    color: white;                  /* Angka berubah menjadi warna putih */
+    transform: scale(1.1);         /* Sel membesar 1.1x */
+}
+
+/* Wadah dekorasi persamaan/penjumlahan matriks */
+.matrix-equation {
+    display: flex;              /* Flexbox */
+    align-items: center;        /* Rata tengah vertikal */
+    justify-content: center;    /* Rata tengah horisontal */
+    flex-wrap: wrap;            /* Mengijinkan bungkus ke baris baru jika layar sempit */
+    gap: 14px;                  /* Jarak antar matriks dan operator */
+    margin: 22px 0;             /* Margin atas-bawah */
+    padding: 18px;              /* Spasi dalam */
+    background: #fdf9ea;        /* Latar belakang kartu kuning cream lembut */
+    border-radius: 14px;        /* Sudut membulat */
+    border-left: 5px solid var(--emas); /* Aksen garis emas tebal di sebelah kiri */
+    animation: fadeIn 1s ease;  /* Animasi muncul lembut */
+}
+
+/* Karakter operator matematika (seperti +, -, = ) */
+.equation-operator {
+    font-size: 1.8rem;          /* Ukuran operator besar */
+    font-weight: bold;          /* Cetak tebal */
+    color: var(--biru-unram);   /* Warna biru */
+}
+
+/* Highlight warna latar sel biru */
+.cell-highlight-blue {
+    background: rgba(0,51,102,0.1);
+    color: var(--biru-unram);
+}
+
+/* Highlight warna latar sel emas */
+.cell-highlight-gold {
+    background: rgba(212,175,55,0.2);
+    color: #8a6b1c;
+}
+
+/* Highlight warna latar sel merah */
+.cell-highlight-red {
+    background: rgba(231,76,60,0.1);
+    color: #e74c3c;
+}
+
+/* Video */
+
+/* Susunan grid halaman video */
+.video-grid {
+    display: grid;              /* Grid layout */
+    grid-template-columns: 1fr 1fr; /* Membagi video menjadi 2 kolom seimbang */
+    gap: 20px;                  /* Celah antar video 20px */
+    margin-top: 20px;           /* Margin atas grid */
+}
+
+/* Pembungkus pemutar video */
+.video-item {
+    background: #000;           /* Latar belakang hitam untuk mengantisipasi loading video */
+    border-radius: 12px;        /* Sudut pemutar video membulat */
+    overflow: hidden;           /* Menyembunyikan bagian video yang keluar dari rounded corner */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi hover */
+}
+
+/* Hover pemutar video */
+.video-item:hover {
+    transform: scale(1.03);     /* Membesar sedikit 1.03x */
+    box-shadow: 0 14px 28px rgba(0,0,0,0.22); /* Bayangan menebal */
+}
+
+/* Pengaturan dimensi video player & iframe youtube */
+.video-item video, .video-item iframe {
+    width: 100%;                /* Lebar penuh */
+    display: block;             /* Membuang spasi kosong elemen inline */
+    height: 220px;              /* Tinggi pemutar video */
+}
+
+/* Label keterangan di bawah pemutar video */
+.video-label {
+    padding: 10px 14px;         /* Spasi label */
+    background: #1a1a2e;        /* Warna gelap kebiruan */
+    color: rgba(255,255,255,0.85); /* Teks putih transparan */
+    font-size: 0.85rem;         /* Ukuran teks */
+}
+
+/* CSS-only answer reveal (Buka Jawaban Latihan) */
+
+/* Menyembunyikan checkbox pemicu tampilkan jawaban */
+.ans-toggle {
+    display: none;
+}
+
+/* Desain tombol Buka Jawaban */
+.btn-ans {
+    display: inline-block;      /* Lebar sesuai konten dengan sifat blok */
+    padding: 9px 18px;          /* Ukuran spasi dalam tombol */
+    background: var(--emas);    /* Warna latar belakang emas */
+    color: var(--biru-tua);     /* Teks berwarna biru tua */
+    border-radius: 8px;         /* Sudut membulat */
+    font-weight: 700;           /* Teks tebal */
+    cursor: pointer;            /* Pointer klik */
+    margin-top: 14px;           /* Jarak batas atas tombol */
+    transition: var(--transition); /* Transisi hover */
+}
+
+/* Hover tombol Buka Jawaban */
+.btn-ans:hover {
+    transform: translateY(-2px) scale(1.04); /* Naik 2px dan membesar sedikit */
+}
+
+/* Kontainer konten jawaban yang disembunyikan */
+.ans-content {
+    max-height: 0;              /* Tertutup (tinggi 0) */
+    overflow: hidden;           /* Sembunyikan konten */
+    transition: all 0.5s ease;  /* Durasi transisi pembukaan */
+    background: #d4edda;        /* Latar belakang hijau muda lembut (sukses) */
+    border-radius: 8px;         /* Sudut membulat */
+    opacity: 0;                 /* Transparan */
+}
+
+/* Membuka dan menampilkan jawaban saat checkbox di-check */
+.ans-toggle:checked ~ .ans-content {
+    max-height: 300px;          /* Tinggi pembukaan maksimal */
+    padding: 14px;              /* Memberikan spasi padding */
+    margin-top: 14px;           /* Memberikan jarak margin atas */
+    opacity: 1;                 /* Menjadi terlihat penuh */
+}
+
+/* LKPD (Lembar Kerja Peserta Didik) */
+
+/* Kontainer utama LKPD */
+.lkpd-container {
+    background: #fff;                   /* Latar belakang putih bersih */
+    border: 2px solid var(--biru-unram); /* Border tebal biru unram */
+    border-radius: 16px;                 /* Sudut melengkung */
+    padding: 28px;                      /* Spasi dalam LKPD */
+    margin-top: 28px;                   /* Jarak batas atas */
+}
+
+/* Judul lembar LKPD */
+.lkpd-title {
+    color: var(--biru-unram);           /* Teks biru */
+    font-family: 'Playfair Display', serif; /* Font serif */
+    font-size: 1.7rem;                  /* Ukuran teks */
+    text-align: center;                 /* Rata tengah */
+    margin-bottom: 22px;                /* Margin bawah */
+    border-bottom: 3px double var(--emas); /* Garis bawah ganda warna emas */
+    padding-bottom: 14px;               /* Jarak ke garis pembatas */
+}
+
+/* Tiap bagian latihan di LKPD */
+.lkpd-section {
+    margin-bottom: 22px;                /* Jarak antar section */
+    padding-bottom: 18px;               /* Spasi bawah */
+    border-bottom: 1px dashed #ddd;    /* Garis batas putus-putus abu-abu tipis */
+}
+
+/* Judul bagian latihan (seperti Latihan 1) */
+.lkpd-section h4 {
+    color: var(--biru-unram);           /* Teks biru */
+    font-size: 1.1rem;                  /* Ukuran teks */
+    margin-bottom: 13px;                /* Jarak bawah */
+    display: flex;                      /* Flexbox */
+    align-items: center;                /* Rata tengah */
+    gap: 9px;                           /* Celah ikon dan teks */
+}
+
+/* Grid identitas siswa di LKPD */
+.lkpd-identitas {
+    display: grid;                      /* Grid layout */
+    grid-template-columns: 1fr 1fr 1fr; /* Membagi menjadi 3 kolom (Nama, Kelas, No. Absen) */
+    gap: 14px;                          /* Celah kolom */
+    margin-bottom: 22px;                /* Margin bawah */
+    background: #f0f7ff;                /* Latar belakang biru muda */
+    padding: 14px;                      /* Spasi identitas */
+    border-radius: 8px;                 /* Sudut membulat */
+}
+
+/* Grup input identitas siswa */
+.lkpd-input-group {
+    display: flex;                      /* Flexbox */
+    flex-direction: column;             /* Tumpuk label ke atas dan input ke bawah */
+    gap: 5px;                           /* Jarak label dan kolom */
+}
+
+/* Label identitas siswa */
+.lkpd-input-group label {
+    font-size: 0.83rem;                 /* Ukuran kecil */
+    font-weight: 600;                   /* Teks tebal */
+    color: var(--biru-unram);           /* Teks biru */
+}
+
+/* Kolom input identitas siswa */
+.lkpd-input-group input {
+    padding: 8px 11px;                  /* Spasi kolom input */
+    border: 1px solid #ccc;             /* Border abu-abu */
+    border-radius: 6px;                 /* Sudut bulat */
+    outline: none;                      /* Tanpa outline default */
+}
+
+/* Wadah tiap butir pertanyaan di LKPD */
+.lkpd-question {
+    margin-bottom: 18px;                /* Jarak bawah antar soal */
+    padding: 14px;                      /* Spasi dalam soal */
+    background: #fdfdfd;                /* Latar putih agak abu-abu */
+    border-radius: 10px;                /* Sudut melengkung */
+    border: 1px solid #eaeaea;          /* Border abu-abu halus */
+}
+
+/* Area bidang pengisian jawaban siswa */
+.lkpd-answer-field {
+    display: inline-flex;               /* Sejajar teks dengan flexbox */
+    align-items: center;                /* Rata tengah vertikal */
+    gap: 9px;                           /* Jarak teks ke kolom input */
+    margin: 5px 0;                      /* Margin atas bawah */
+}
+
+/* Kolom isian jawaban biasa */
+.lkpd-answer-field input {
+    width: 120px;                       /* Lebar kolom */
+    padding: 7px 11px;                  /* Spasi kolom */
+    border: 2px solid #ccc;             /* Border abu-abu tipis */
+    border-radius: 6px;                 /* Sudut membulat */
+    font-weight: 600;                   /* Angka tebal */
+    text-align: center;                 /* Angka rata tengah */
+    transition: var(--transition);      /* Transisi warna border */
+}
+
+/* Kolom isian khusus angka elemen matriks */
+.matrix-input {
+    width: 58px;                        /* Lebar kecil khusus satu angka elemen */
+    padding: 7px;                       /* Spasi */
+    border: 2px solid #ccc;             /* Border abu-abu */
+    border-radius: 6px;                 /* Sudut membulat */
+    font-weight: bold;                  /* Teks tebal */
+    text-align: center;                 /* Rata tengah */
+    outline: none;                      /* Tanpa outline default */
+    transition: var(--transition);      /* Transisi warna border */
+}
+
+/* Efek Validasi Input: Warna hijau sukses jika jawaban terisi sesuai kriteria */
+.lkpd-answer-field input:not(:placeholder-shown):valid,
+.matrix-input:not(:placeholder-shown):valid {
+    border-color: #2ecc71;  /* Border berubah hijau */
+    background: #e8f8f5;     /* Latar belakang berubah hijau muda */
+}
+
+/* Efek Validasi Input: Warna merah peringatan jika jawaban salah/tidak sesuai */
+.lkpd-answer-field input:not(:placeholder-shown):invalid,
+.matrix-input:not(:placeholder-shown):invalid {
+    border-color: #e74c3c;  /* Border berubah merah */
+    background: #fdf2f2;     /* Latar belakang berubah merah muda */
+}
+
+/* Quiz Pilihan Ganda (Berbasis input radio) */
+
+/* Pembungkus pilihan opsi jawaban quiz */
+.quiz-option-wrapper {
+    display: flex;                      /* Flexbox */
+    flex-direction: column;             /* Susun pilihan opsi secara vertikal ke bawah */
+    gap: 8px;                           /* Jarak celah antar opsi */
+    margin-top: 10px;                   /* Jarak atas ke teks soal */
+}
+
+/* Menyembunyikan input radio asli agar visual kustom dapat dibuat */
+.quiz-option-wrapper input[type="radio"] {
+    display: none;
+}
+
+/* Desain kotak pilihan jawaban quiz */
+.quiz-label {
+    display: block;                     /* Elemen blok */
+    padding: 11px 14px;                 /* Spasi dalam opsi */
+    border: 1px solid #ddd;             /* Border abu-abu tipis */
+    border-radius: 8px;                 /* Sudut membulat */
+    cursor: pointer;                    /* Pointer klik */
+    font-size: 0.93rem;                 /* Ukuran font */
+    transition: var(--transition);      /* Transisi efek hover */
+}
+
+/* Hover pilihan quiz */
+.quiz-label:hover {
+    background: #f9f9f9;                /* Latar berubah abu-abu terang */
+}
+
+/* Mengubah tulisan opsi terpilih menjadi tebal */
+.quiz-option-wrapper input[type="radio"]:checked + .quiz-label {
+    font-weight: 600;
+}
+
+/* Mengubah warna kotak opsi menjadi hijau jika yang diklik adalah opsi benar */
+.quiz-option-wrapper .opt-correct:checked + .quiz-label {
+    background: #e8f8f5;                /* Latar hijau */
+    border-color: #2ecc71;              /* Border hijau */
+    color: #27ae60;                     /* Teks hijau sukses */
+}
+
+/* Mengubah warna kotak opsi menjadi merah jika yang diklik adalah opsi salah */
+.quiz-option-wrapper .opt-wrong:checked + .quiz-label {
+    background: #fdf2f2;                /* Latar merah */
+    border-color: #e74c3c;              /* Border merah */
+    color: #c0392b;                     /* Teks merah peringatan */
+}
+
+/* Kontainer pesan feedback jawaban benar / salah */
+.feedback-correct, .feedback-wrong {
+    display: none;                      /* Tersembunyi secara default */
+    margin-top: 9px;                    /* Jarak atas */
+    padding: 11px 14px;                 /* Spasi dalam */
+    border-radius: 8px;                 /* Sudut membulat */
+    font-size: 0.88rem;                 /* Ukuran teks */
+}
+
+/* Menampilkan feedback sukses jika tombol benar diklik */
+.opt-correct:checked ~ .feedback-correct {
+    display: block;
+    background: #e8f8f5;
+    color: #27ae60;
+    border: 1px solid #2ecc71;
+}
+
+/* Menampilkan feedback gagal jika tombol salah diklik */
+.opt-wrong:checked ~ .feedback-wrong {
+    display: block;
+    background: #fdf2f2;
+    color: #c0392b;
+    border: 1px solid #e74c3c;
+}
+
+/* PDF embed */
+
+/* Dimensi area penampil modul PDF */
+.pdf-frame {
+    width: 100%;                /* Lebar penuh */
+    height: 700px;              /* Tinggi penampil PDF */
+    border: none;               /* Tanpa border */
+    border-radius: 12px;        /* Sudut membulat */
+    box-shadow: var(--shadow-soft); /* Bayangan lembut */
+}
+
+/* Tabs (pure CSS - Navigasi tab tanpa JavaScript) */
+
+/* Menyembunyikan input radio pengontrol tab */
+.tab-radio {
+    display: none;
+}
+
+/* Pembungkus deretan judul tombol tab */
+.tabs-container {
+    display: flex;              /* Flexbox */
+    flex-wrap: wrap;            /* Mengijinkan bungkus baris baru pada layar sempit */
+    gap: 8px;                   /* Jarak antar tombol tab */
+    margin-bottom: 22px;        /* Margin bawah */
+    padding-bottom: 14px;       /* Jarak ke garis bawah */
+    border-bottom: 1px solid rgba(0,0,0,0.06); /* Garis bawah batas tab tipis transparan */
+}
+
+/* Tombol Judul Tab */
+.tab-label {
+    padding: 8px 16px;                  /* Spasi tombol */
+    background: var(--abu-muda);        /* Latar belakang abu-abu */
+    color: var(--abu-gelap);            /* Teks abu-abu gelap */
+    border-radius: 20px;                /* Membuat tombol lonjong membulat */
+    font-size: 0.83rem;                 /* Ukuran font */
+    font-weight: 600;                   /* Teks semi-bold */
+    cursor: pointer;                    /* Pointer klik */
+    transition: var(--transition);      /* Transisi efek hover */
+    border: 1px solid rgba(0,0,0,0.05); /* Border tipis samar */
+}
+
+/* Hover tombol tab */
+.tab-label:hover {
+    background: var(--biru-tua);        /* Latar belakang berubah biru tua */
+    color: white;                       /* Teks putih */
+}
+
+/* Menyembunyikan semua kontainer konten materi tab secara default */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;       /* Efek muncul perlahan saat aktif */
+}
+
+/* Menyembunyikan semua kontainer info tambahan di sidebar kanan */
+.tab-info {
+    display: none;
+    animation: fadeIn 0.4s ease;       /* Animasi muncul lembut */
+}
+
+/* Logika CSS Checkbox Hack untuk menampilkan konten utama tab yang sesuai berdasarkan radio button yang di-check */
+#tab-baris:checked ~ .materi-utama #content-baris,
+#tab-kolom:checked ~ .materi-utama #content-kolom,
+#tab-nol:checked ~ .materi-utama #content-nol,
+#tab-persegi:checked ~ .materi-utama #content-persegi,
+#tab-diagonal:checked ~ .materi-utama #content-diagonal,
+#tab-identitas:checked ~ .materi-utama #content-identitas,
+#tab-struktur:checked ~ .materi-utama #content-struktur {
+    display: block; /* Menampilkan konten tab yang aktif */
+}
+
+/* Logika CSS Checkbox Hack untuk menampilkan informasi sidebar kanan yang sesuai berdasarkan tab yang aktif */
+#tab-baris:checked ~ .sidebar-kanan #info-baris,
+#tab-kolom:checked ~ .sidebar-kanan #info-kolom,
+#tab-nol:checked ~ .sidebar-kanan #info-nol,
+#tab-persegi:checked ~ .sidebar-kanan #info-persegi,
+#tab-diagonal:checked ~ .sidebar-kanan #info-diagonal,
+#tab-identitas:checked ~ .sidebar-kanan #info-identitas,
+#tab-struktur:checked ~ .sidebar-kanan #info-struktur {
+    display: block; /* Menampilkan info sidebar yang sesuai */
+}
+
+/* Logika CSS Checkbox Hack untuk mewarnai tombol judul tab aktif menjadi emas kehitaman */
+#tab-baris:checked ~ .materi-utama .tabs-container .btn-baris,
+#tab-kolom:checked ~ .materi-utama .tabs-container .btn-kolom,
+#tab-nol:checked ~ .materi-utama .tabs-container .btn-nol,
+#tab-persegi:checked ~ .materi-utama .tabs-container .btn-persegi,
+#tab-diagonal:checked ~ .materi-utama .tabs-container .btn-diagonal,
+#tab-identitas:checked ~ .materi-utama .tabs-container .btn-identitas,
+#tab-struktur:checked ~ .materi-utama .tabs-container .btn-struktur {
+    background: var(--emas);      /* Latar tombol tab aktif berubah warna emas */
+    color: var(--biru-midnight);  /* Teks tombol tab aktif berubah biru midnight gelap */
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: var(--biru-midnight);   /* Latar belakang footer berwarna biru midnight */
+    color: white;                       /* Teks di footer berwarna putih */
+    padding: 45px 45px 18px;            /* Padding dalam footer: atas, kanan-kiri, bawah */
+    margin-top: 40px;                   /* Jarak luar atas footer ke konten */
+}
+
+/* Grid layout pembagian kolom di dalam footer */
+.footer-grid {
+    display: grid;                      /* Grid layout */
+    grid-template-columns: repeat(3, 1fr); /* Membagi footer menjadi 3 kolom sama lebar */
+    gap: 36px;                          /* Jarak antar kolom footer */
+    max-width: 1200px;                  /* Batas lebar maksimum grid footer */
+    margin: 0 auto 26px;                /* Rata tengah horisontal dan margin bawah 26px */
+}
+
+/* Judul Kolom di Footer */
+.footer-col h4 {
+    color: var(--emas);                 /* Judul kolom berwarna emas */
+    margin-bottom: 16px;                /* Margin bawah */
+    text-transform: uppercase;          /* Kapitalisasi penuh */
+    font-size: 0.95rem;                 /* Ukuran font */
+}
+
+/* List navigasi link di footer */
+.footer-col ul {
+    list-style: none;                   /* Tanpa bullet */
+}
+
+/* Jarak bawah tiap item link navigasi footer */
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+/* Link di footer */
+.footer-col a {
+    color: #bdc3c7;                     /* Warna abu-abu terang */
+    text-decoration: none;              /* Tanpa garis bawah */
+    font-size: 0.85rem;                 /* Ukuran font kecil */
+    transition: var(--transition);      /* Transisi efek hover */
+}
+
+/* Hover link footer */
+.footer-col a:hover {
+    color: var(--emas);                 /* Teks link berubah emas */
+    padding-left: 5px;                  /* Teks sedikit geser ke kanan 5px */
+}
+
+/* Paragraf info deskripsi di footer */
+.footer-col p {
+    font-size: 0.85rem;                 /* Ukuran font */
+    color: #bdc3c7;                     /* Warna teks abu-abu terang */
+    line-height: 1.7;                   /* Tinggi baris */
+}
+
+/* Baris hak cipta di bagian bawah footer */
+.footer-bottom {
+    text-align: center;                 /* Rata tengah */
+    border-top: 1px solid rgba(255,255,255,0.1); /* Garis atas tipis transparan */
+    padding-top: 18px;                  /* Spasi atas */
+    font-size: 0.78rem;                 /* Ukuran font sangat kecil */
+    color: #7f8c8d;                     /* Warna abu-abu redup */
+}
+
+/* Hubungan media sosial */
+.social-links {
+    display: flex;                      /* Flexbox mendatar */
+    gap: 11px;                          /* Jarak antar ikon medsos */
+    margin-top: 14px;                   /* Margin atas */
+}
+
+/* Tombol ikon media sosial bulat */
+.social-icon {
+    width: 36px;                        /* Lebar lingkaran */
+    height: 36px;                       /* Tinggi lingkaran */
+    background: rgba(255,255,255,0.1);  /* Latar transparan putih 10% */
+    border-radius: 50%;                 /* Bulat sempurna */
+    display: flex;                      /* Flexbox */
+    align-items: center;                /* Rata tengah vertikal */
+    justify-content: center;            /* Rata tengah horisontal */
+    color: white !important;            /* Warna ikon putih (memaksa dengan !important) */
+    text-decoration: none;              /* Tanpa garis bawah */
+    transition: transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55), background 0.3s ease; /* Transisi efek rotasi elastis */
+}
+
+/* Hover ikon medsos */
+.social-icon:hover {
+    transform: scale(1.2) rotate(14deg) translateY(-4px); /* Membesar, berputar 14 derajat, dan naik ke atas 4px */
+    background: var(--emas);            /* Latar belakang menjadi emas */
+    color: var(--biru-tua) !important;  /* Ikon menjadi biru tua */
+}
+
+/* Galeri gambar infografis */
+
+/* Grid layout untuk galeri */
+.gallery-grid {
+    display: grid;                      /* Grid layout */
+    grid-template-columns: repeat(2, 1fr); /* Dibagi menjadi 2 kolom sama rata */
+    gap: 16px;                          /* Jarak celah antar gambar */
+    margin-top: 16px;                   /* Margin atas */
+}
+
+/* Kontainer tiap gambar galeri */
+.gallery-item {
+    border-radius: 12px;                /* Sudut membulat */
+    overflow: hidden;                   /* Sembunyikan bagian luar bulat */
+    box-shadow: var(--shadow-soft);     /* Bayangan lembut */
+    transition: var(--transition);      /* Transisi hover */
+}
+
+/* Hover item galeri */
+.gallery-item:hover {
+    transform: translateY(-6px) scale(1.02); /* Kartu gambar naik 6px dan membesar sedikit */
+}
+
+/* Menjaga lebar gambar di galeri */
+.gallery-item img {
+    width: 100%;                        /* Lebar penuh */
+    display: block;                     /* Elemen blok */
+}
+
+/* Label deskripsi di bawah gambar galeri */
+.gallery-label {
+    padding: 8px 12px;                  /* Spasi */
+    background: #f0f4ff;                /* Latar biru muda terang */
+    font-size: 0.83rem;                 /* Ukuran font */
+    color: var(--abu-gelap);            /* Warna teks abu-abu gelap */
+    font-weight: 600;                   /* Teks tebal */
+}
+
+/* ==================== RESPONSIVE (Media Queries untuk tampilan Mobile/Tablet) ==================== */
+
+/* Responsif layar sedang (Maksimal 1200px - Tablet Besar) */
+@media(max-width:1200px) {
+    /* Mengubah susunan grid menjadi 2 kolom dan memindahkan sidebar kanan ke bawah */
+    .main-wrapper {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas: "sidebar-kiri content" "sidebar-kanan sidebar-kanan";
+    }
+}
+
+/* Responsif layar kecil (Maksimal 900px - HP / Tablet Kecil) */
+@media(max-width:900px) {
+    /* Mengubah tata letak layout utama menjadi 1 kolom vertikal bertumpuk kebawah */
+    .main-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas: "content" "sidebar-kiri" "sidebar-kanan";
+    }
+    
+    /* Mengubah header menu atas menjadi susunan vertikal */
+    header {
+        padding: 0 16px;
+        flex-direction: column;         /* Menu bertumpuk secara vertikal */
+        height: auto;                   /* Tinggi header otomatis */
+        padding-bottom: 10px;           /* Spasi padding bawah */
+    }
+    
+    /* Mengatur navigasi atas agar bisa wrap (turun ke baris baru) di layar HP */
+    .nav-top ul {
+        margin-top: 8px;
+        flex-wrap: wrap;                /* Mengijinkan bungkus ke baris baru */
+        height: auto;
+        justify-content: center;        /* Menu diratakan tengah */
+    }
+    
+    /* Mengatur tinggi menu item otomatis */
+    .nav-item {
+        height: auto;
+    }
+    
+    /* Menyesuaikan posisi kemunculan submenu dropdown pada mode HP */
+    .submenu {
+        top: 40px;
+    }
+    
+    /* Mengubah grid footer menjadi 1 kolom vertikal */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Mengubah grid video pembelajaran menjadi 1 kolom vertikal */
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Mengubah grid form identitas siswa LKPD menjadi 1 kolom vertikal */
+    .lkpd-identitas {
+        grid-template-columns: 1fr;
+    }
+}

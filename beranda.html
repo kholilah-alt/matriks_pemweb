@@ -1,0 +1,257 @@
+<!DOCTYPE html> <!-- Mendeklarasikan tipe dokumen sebagai HTML5 -->
+<html lang="id"> <!-- Elemen pembuka HTML dengan pengaturan bahasa utama Indonesia -->
+<head> <!-- Awal bagian head untuk mendefinisikan metadata, ikon, stylesheet, dan judul -->
+    <meta charset="UTF-8"> <!-- Pengodean karakter UTF-8 untuk mendukung berbagai simbol/tulisan -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Pengaturan responsivitas tampilan pada berbagai ukuran layar perangkat -->
+    <meta name="description" content="MatriksEdu - Media Pembelajaran Matematika Matriks FKIP Universitas Mataram"> <!-- Meta deskripsi website untuk membantu optimasi SEO -->
+    <title>Beranda - MatriksEdu UNRAM</title> <!-- Judul halaman web yang akan muncul pada tab browser -->
+    <link rel="stylesheet" href="style.css"> <!-- Tautan menuju file CSS eksternal utama untuk mendesain layout -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Mengimpor Font Awesome untuk menyediakan berbagai ikon visual -->
+</head> <!-- Akhir dari bagian head dokumen -->
+<body> <!-- Awal bagian body yang berisi seluruh elemen visual halaman web -->
+
+<!-- ======= HEADER / MENU ATAS ======= --> <!-- Penanda mulainya bagian header dan menu atas -->
+<header> <!-- Elemen pembungkus header utama di bagian atas halaman -->
+    <a href="beranda.html" class="header-brand"> <!-- Tautan logo dan nama brand yang merujuk ke halaman beranda -->
+        <img src="file/logo_unram.png" alt="Logo UNRAM"> <!-- Menampilkan file gambar logo Universitas Mataram -->
+        <div class="brand-text"> <!-- Wadah teks logo brand -->
+            <h2>MatriksEdu</h2> <!-- Nama brand utama dengan ukuran tulisan h2 -->
+            <span>UNIVERSITAS MATARAM</span> <!-- Nama universitas dengan teks yang lebih kecil -->
+        </div> <!-- Akhir dari wadah teks logo brand -->
+    </a> <!-- Akhir dari tautan logo dan nama brand -->
+    <nav class="nav-top"> <!-- Navigasi menu utama di bagian atas -->
+        <ul> <!-- Awal dari daftar link navigasi atas -->
+            <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li> <!-- Item menu navigasi Beranda -->
+
+            <!-- Sub-menu 1: Materi --> <!-- Penanda bagian dropdown menu Materi -->
+            <li class="nav-item"> <!-- Item menu navigasi Materi yang memiliki submenu -->
+                <a href="#" class="nav-link">Materi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a> <!-- Tautan menu Materi dengan ikon panah bawah kecil -->
+                <div class="submenu"> <!-- Kontainer menu dropdown (submenu) untuk Materi -->
+                    <a href="pengertian.html"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a> <!-- Tautan submenu Pengertian & Ordo dengan ikon buku -->
+                    <a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a> <!-- Tautan submenu Operasi Matriks dengan ikon kalkulator -->
+                    <a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a> <!-- Tautan submenu Determinan & Invers dengan ikon kotak/grid -->
+                </div> <!-- Akhir kontainer submenu Materi -->
+            </li> <!-- Akhir item menu dropdown Materi -->
+
+            <!-- Sub-menu 2: Panduan --> <!-- Penanda bagian dropdown menu Panduan -->
+            <li class="nav-item"> <!-- Item menu navigasi Panduan yang memiliki submenu -->
+                <a href="#" class="nav-link">Panduan <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a> <!-- Tautan menu Panduan dengan ikon panah bawah kecil -->
+                <div class="submenu"> <!-- Kontainer menu dropdown (submenu) untuk Panduan -->
+                    <a href="profil.html"><i class="fa fa-user-circle"></i> Profil Pengembang</a> <!-- Tautan submenu Profil Pengembang dengan ikon pengguna bulat -->
+                    <a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya &amp; Jawab</a> <!-- Tautan submenu Tanya & Jawab dengan ikon komentar -->
+                </div> <!-- Akhir kontainer submenu Panduan -->
+            </li> <!-- Akhir item menu dropdown Panduan -->
+
+            <!-- Sub-menu 3: Evaluasi --> <!-- Penanda bagian dropdown menu Evaluasi -->
+            <li class="nav-item"> <!-- Item menu navigasi Evaluasi yang memiliki submenu -->
+                <a href="#" class="nav-link">Evaluasi <i class="fa fa-chevron-down" style="font-size:0.7rem"></i></a> <!-- Tautan menu Evaluasi dengan ikon panah bawah kecil -->
+                <div class="submenu"> <!-- Kontainer menu dropdown (submenu) untuk Evaluasi -->
+                    <a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a> <!-- Tautan submenu Latihan Soal dengan ikon tugas/tasks -->
+                    <a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Interaktif</a> <!-- Tautan submenu LKPD Interaktif dengan ikon tanda tangan berkas -->
+                </div> <!-- Akhir kontainer submenu Evaluasi -->
+            </li> <!-- Akhir item menu dropdown Evaluasi -->
+        </ul> <!-- Akhir dari daftar link navigasi atas -->
+    </nav> <!-- Akhir dari navigasi atas -->
+</header> <!-- Akhir dari header website -->
+
+<!-- ======= WRAPPER TIGA KOLOM ======= --> <!-- Penanda kontainer layout 3 kolom -->
+<div class="main-wrapper"> <!-- Pembungkus layout utama halaman (sidebar-kiri, main-content, sidebar-kanan) -->
+
+    <!-- SIDEBAR KIRI (Menu Navigasi) --> <!-- Penanda sidebar sebelah kiri -->
+    <aside class="sidebar-kiri"> <!-- Kolom sebelah kiri halaman (sidebar kiri) untuk menu akordion -->
+        <div class="sidebar-card"> <!-- Kotak kontainer bergaya kartu untuk isi sidebar kiri -->
+            <h3><i class="fa fa-bars"></i> Navigasi Materi</h3> <!-- Judul sidebar kiri dengan ikon menu bars -->
+            <nav class="nav-side"> <!-- Navigasi khusus di dalam sidebar kiri -->
+
+                <!-- Menu Kiri 1: Materi Utama --> <!-- Penanda grup menu Materi Utama -->
+                <div class="side-item"> <!-- Wadah menu akordion Materi Utama -->
+                    <input type="checkbox" id="menu-materi" class="side-toggle" checked> <!-- Checkbox tersembunyi sebagai pemicu buka-tutup menu, disetel aktif/buka secara default -->
+                    <label for="menu-materi" class="side-parent">Materi Utama</label> <!-- Label pemicu klik checkbox Materi Utama -->
+                    <ul class="side-sub"> <!-- Daftar menu anak dari Materi Utama -->
+                        <li><a href="pengertian.html"><i class="fa fa-book"></i> Pengertian &amp; Ordo</a></li> <!-- Menu Pengertian & Ordo -->
+                        <li><a href="operasi.html"><i class="fa fa-calculator"></i> Operasi Matriks</a></li> <!-- Menu Operasi Matriks -->
+                        <li><a href="determinan.html"><i class="fa fa-th-large"></i> Determinan &amp; Invers</a></li> <!-- Menu Determinan & Invers -->
+                    </ul> <!-- Akhir daftar menu anak Materi Utama -->
+                </div> <!-- Akhir menu akordion Materi Utama -->
+
+                <!-- Menu Kiri 2: Media Belajar --> <!-- Penanda grup menu Media Belajar -->
+                <div class="side-item"> <!-- Wadah menu akordion Media Belajar -->
+                    <input type="checkbox" id="menu-media" class="side-toggle"> <!-- Checkbox tersembunyi sebagai pengontrol menu Media Belajar -->
+                    <label for="menu-media" class="side-parent">Media Belajar</label> <!-- Label pemicu klik checkbox Media Belajar -->
+                    <ul class="side-sub"> <!-- Daftar menu anak dari Media Belajar -->
+                        <li style="margin-bottom:6px"> <!-- Item submenu Video Tutorial dengan margin bawah 6px -->
+                            <input type="checkbox" id="sub-video" class="sub-toggle"> <!-- Checkbox kontrol sub-submenu Video Tutorial -->
+                            <label for="sub-video" class="sub-parent"><i class="fa fa-play-circle"></i> Video Tutorial</label> <!-- Label pemicu klik list video tutorial -->
+                            <ul class="side-sub-sub"> <!-- Daftar isi sub-menu video -->
+                                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Lokal: Pengertian</a></li> <!-- Tautan ke Video Lokal 1 -->
+                                <li><a href="video_lokal_2.html"><i class="fa fa-video"></i> Lokal: Operasi</a></li> <!-- Tautan ke Video Lokal 2 -->
+                                <li><a href="video_yt_1.html"><i class="fab fa-youtube"></i> YouTube: Dasar</a></li> <!-- Tautan ke Video YouTube 1 -->
+                                <li><a href="video_yt_2.html"><i class="fab fa-youtube"></i> YouTube: Perkalian</a></li> <!-- Tautan ke Video YouTube 2 -->
+                            </ul> <!-- Akhir daftar isi video -->
+                        </li> <!-- Akhir submenu Video Tutorial -->
+                        <li><a href="gambar.html"><i class="fa fa-image"></i> Gambar / Infografis</a></li> <!-- Tautan ke menu Gambar/Infografis -->
+                        <li style="margin-bottom:6px"> <!-- Item submenu Modul & LKPD dengan margin bawah 6px -->
+                            <input type="checkbox" id="sub-pdf" class="sub-toggle"> <!-- Checkbox kontrol sub-submenu Modul & LKPD -->
+                            <label for="sub-pdf" class="sub-parent"><i class="fa fa-file-pdf"></i> Modul &amp; LKPD</label> <!-- Label pemicu klik list file PDF -->
+                            <ul class="side-sub-sub"> <!-- Daftar file PDF -->
+                                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul (PDF)</a></li> <!-- Tautan ke Modul Matriks PDF -->
+                                <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD (PDF)</a></li> <!-- Tautan ke LKPD Matriks PDF -->
+                            </ul> <!-- Akhir daftar file PDF -->
+                        </li> <!-- Akhir submenu Modul & LKPD -->
+                    </ul> <!-- Akhir daftar menu anak Media Belajar -->
+                </div> <!-- Akhir menu akordion Media Belajar -->
+
+                <!-- Menu Kiri 3: Evaluasi --> <!-- Penanda grup menu Evaluasi & Diskusi -->
+                <div class="side-item"> <!-- Wadah menu akordion Evaluasi & Diskusi -->
+                    <input type="checkbox" id="menu-evaluasi" class="side-toggle"> <!-- Checkbox kontrol menu Evaluasi & Diskusi -->
+                    <label for="menu-evaluasi" class="side-parent">Evaluasi &amp; Diskusi</label> <!-- Label pemicu klik menu Evaluasi & Diskusi -->
+                    <ul class="side-sub"> <!-- Daftar menu anak Evaluasi & Diskusi -->
+                        <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li> <!-- Tautan ke Latihan Soal -->
+                        <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li> <!-- Tautan ke Tanya Jawab -->
+                    </ul> <!-- Akhir daftar menu anak Evaluasi & Diskusi -->
+                </div> <!-- Akhir menu akordion Evaluasi & Diskusi -->
+
+            </nav> <!-- Akhir navigasi khusus sidebar kiri -->
+        </div> <!-- Akhir kotak kontainer bergaya kartu sidebar kiri -->
+    </aside> <!-- Akhir sidebar sebelah kiri -->
+
+    <!-- KONTEN UTAMA --> <!-- Penanda dimulainya area kolom tengah -->
+    <main class="materi-utama"> <!-- Area utama kolom tengah untuk konten artikel beranda -->
+        <div class="content-header"> <!-- Wadah judul beranda -->
+            <i class="fa fa-home" style="font-size:2.2rem;color:var(--biru-unram)"></i> <!-- Ikon beranda besar berwarna biru UNRAM -->
+            <h1>Selamat Datang di MatriksEdu</h1> <!-- Judul selamat datang utama -->
+        </div> <!-- Akhir wadah judul -->
+        <div class="content-body"> <!-- Wadah isi artikel beranda -->
+            <div style="text-align:center;margin-bottom:26px"> <!-- Kontainer khusus gambar dengan perataan teks di tengah dan margin bawah 26px -->
+                <img src="file/img_real_world.png" alt="Ilustrasi Matriks"
+                     style="width:100%;max-width:580px;border-radius:16px;box-shadow:var(--shadow-soft)"> <!-- Gambar ilustrasi dengan lebar responsif, sudut membulat, dan efek bayangan lembut -->
+                <p style="font-size:0.88rem;color:#7f8c8d;margin-top:8px"> <!-- Paragraf keterangan gambar dengan font kecil and warna abu-abu -->
+                    Ilustrasi penggunaan matriks dalam komputasi dan sains data. <!-- Teks keterangan gambar -->
+                </p> <!-- Akhir paragraf keterangan gambar -->
+            </div> <!-- Akhir kontainer khusus gambar -->
+
+            <h3>Apa itu MatriksEdu?</h3> <!-- Subjudul beranda -->
+            <p> <!-- Paragraf penjelasan MatriksEdu -->
+                <strong>MatriksEdu</strong> adalah media pembelajaran matematika berbasis web yang dirancang khusus
+                untuk mempelajari konsep <em>matriks</em> secara interaktif dan menyenangkan.
+                Dikembangkan oleh mahasiswa FKIP Universitas Mataram.
+            </p> <!-- Akhir paragraf penjelasan -->
+
+            <div class="soal-card"> <!-- Kotak kartu informasi untuk menampilkan daftar fitur utama -->
+                <p><strong><i class="fa fa-star" style="color:var(--emas)"></i> Fitur Utama MatriksEdu:</strong></p> <!-- Judul kartu fitur utama dengan ikon bintang berwarna emas -->
+                <ul style="margin-top:10px"> <!-- Daftar fitur-fitur utama -->
+                    <li>Materi lengkap: Pengertian, Operasi, Determinan &amp; Invers</li> <!-- Fitur 1 -->
+                    <li>Video lokal dan YouTube yang terintegrasi</li> <!-- Fitur 2 -->
+                    <li>Gambar infografis interaktif</li> <!-- Fitur 3 -->
+                    <li>Modul PDF &amp; LKPD yang dapat diunduh</li> <!-- Fitur 4 -->
+                    <li>Latihan soal &amp; evaluasi berbasis CSS</li> <!-- Fitur 5 -->
+                </ul> <!-- Akhir daftar fitur-fitur utama -->
+            </div> <!-- Akhir kotak kartu informasi -->
+
+            <h3>Cara Penggunaan</h3> <!-- Subjudul panduan penggunaan -->
+            <p>Gunakan <strong>menu kiri</strong> atau <strong>menu atas</strong> untuk berpindah antar halaman materi.
+               Setiap halaman menyediakan penjelasan, visualisasi matriks, dan latihan soal.</p> <!-- Paragraf panduan penggunaan singkat -->
+
+            <div class="matrix-equation"> <!-- Kontainer berformat khusus rumus atau visualisasi matriks -->
+                <div style="text-align:center"> <!-- Wadah perataan tengah untuk diagram matriks -->
+                    <strong>Contoh Matriks A (2×3)</strong><br> <!-- Teks keterangan jenis contoh matriks -->
+                    <div class="matrix-container"> <!-- Pembungkus visualisasi struktur matriks -->
+                        <div class="matrix-bracket-left">[</div> <!-- Tanda kurung siku kiri matriks -->
+                        <div class="matrix-grid" style="grid-template-columns:repeat(3,1fr)"> <!-- Grid layout matriks dengan 3 kolom seimbang -->
+                            <div class="matrix-cell cell-highlight-blue">1</div> <!-- Sel matriks 1 (baris 1, kolom 1) dengan warna highlight biru -->
+                            <div class="matrix-cell cell-highlight-gold">2</div> <!-- Sel matriks 2 (baris 1, kolom 2) dengan warna highlight emas -->
+                            <div class="matrix-cell cell-highlight-red">3</div> <!-- Sel matriks 3 (baris 1, kolom 3) dengan warna highlight merah -->
+                            <div class="matrix-cell cell-highlight-blue">4</div> <!-- Sel matriks 4 (baris 2, kolom 1) dengan warna highlight biru -->
+                            <div class="matrix-cell cell-highlight-gold">5</div> <!-- Sel matriks 5 (baris 2, kolom 2) dengan warna highlight emas -->
+                            <div class="matrix-cell cell-highlight-red">6</div> <!-- Sel matriks 6 (baris 2, kolom 3) dengan warna highlight merah -->
+                        </div> <!-- Akhir grid layout matriks -->
+                        <div class="matrix-bracket-right">]</div> <!-- Tanda kurung siku kanan matriks -->
+                    </div> <!-- Akhir pembungkus visualisasi struktur matriks -->
+                </div> <!-- Akhir wadah perataan tengah -->
+            </div> <!-- Akhir kontainer visualisasi matriks -->
+
+            <h3>Mulai Belajar</h3> <!-- Subjudul navigasi mulai belajar -->
+            <p>Pilih topik dari daftar berikut untuk memulai:</p> <!-- Paragraf pengantar topik belajar -->
+            <ul> <!-- Awal dari daftar link topik belajar -->
+                <li><a href="pengertian.html" style="color:var(--biru-unram);font-weight:600">
+                    <i class="fa fa-arrow-right"></i> Pengertian &amp; Ordo Matriks</a></li> <!-- Link cepat ke Pengertian & Ordo Matriks -->
+                <li><a href="operasi.html" style="color:var(--biru-unram);font-weight:600">
+                    <i class="fa fa-arrow-right"></i> Operasi Matriks</a></li> <!-- Link cepat ke Operasi Matriks -->
+                <li><a href="determinan.html" style="color:var(--biru-unram);font-weight:600">
+                    <i class="fa fa-arrow-right"></i> Determinan &amp; Invers</a></li> <!-- Link cepat ke Determinan & Invers -->
+            </ul> <!-- Akhir daftar link topik belajar -->
+        </div> <!-- Akhir wadah isi artikel beranda -->
+    </main> <!-- Akhir area utama kolom tengah -->
+
+    <!-- SIDEBAR KANAN --> <!-- Penanda sidebar sebelah kanan -->
+    <aside class="sidebar-kanan"> <!-- Kolom sebelah kanan halaman (sidebar kanan) untuk info platform dan akses cepat -->
+        <div class="sidebar-card"> <!-- Kotak kartu untuk info platform -->
+            <h3><i class="fa fa-info-circle"></i> Info Platform</h3> <!-- Judul sidebar kanan Info Platform beserta ikon info bulat -->
+            <div style="font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.9)"> <!-- Kontainer teks info dengan ukuran 0.83rem dan line-height 1.7 -->
+                <p style="margin-bottom:8px"><strong>Mata Pelajaran:</strong> Matematika</p> <!-- Info Mata Pelajaran -->
+                <p style="margin-bottom:8px"><strong>Topik:</strong> Matriks</p> <!-- Info Topik -->
+                <p style="margin-bottom:8px"><strong>Jenjang:</strong> SMA / Perguruan Tinggi</p> <!-- Info Jenjang Sekolah -->
+                <p><strong>Institusi:</strong> FKIP UNRAM</p> <!-- Info Institusi Pengembang -->
+            </div> <!-- Akhir kontainer teks info -->
+        </div> <!-- Akhir kotak kartu info platform -->
+        <div class="sidebar-card"> <!-- Kotak kartu untuk akses cepat -->
+            <h3><i class="fa fa-link"></i> Akses Cepat</h3> <!-- Judul sidebar Akses Cepat beserta ikon rantai link -->
+            <ul style="list-style:none;font-size:0.83rem"> <!-- Daftar akses cepat tanpa bullet dan ukuran font kecil -->
+                <li style="margin-bottom:7px"><a href="video_lokal_1.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fa fa-video" style="color:var(--emas)"></i> Video Lokal 1</a></li> <!-- Akses cepat ke Video Lokal 1 -->
+                <li style="margin-bottom:7px"><a href="video_lokal_2.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fa fa-video" style="color:var(--emas)"></i> Video Lokal 2</a></li> <!-- Akses cepat ke Video Lokal 2 -->
+                <li style="margin-bottom:7px"><a href="video_yt_1.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fab fa-youtube" style="color:var(--emas)"></i> YouTube 1</a></li> <!-- Akses cepat ke Video YouTube 1 -->
+                <li style="margin-bottom:7px"><a href="video_yt_2.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fab fa-youtube" style="color:var(--emas)"></i> YouTube 2</a></li> <!-- Akses cepat ke Video YouTube 2 -->
+                <li><a href="evaluasi.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fa fa-tasks" style="color:var(--emas)"></i> Latihan Soal</a></li> <!-- Akses cepat ke Latihan Soal -->
+            </ul> <!-- Akhir daftar akses cepat -->
+        </div> <!-- Akhir kotak kartu akses cepat -->
+    </aside> <!-- Akhir sidebar sebelah kanan -->
+
+</div><!-- end main-wrapper --> <!-- Akhir pembungkus layout utama halaman (main-wrapper) -->
+
+<!-- ======= FOOTER ======= --> <!-- Penanda area footer -->
+<footer id="footer"> <!-- Elemen pembungkus footer utama website -->
+    <div class="footer-grid"> <!-- Layout grid untuk footer dengan pembagian beberapa kolom -->
+        <!-- Kolom 1: Brand --> <!-- Penanda kolom footer pertama -->
+        <div class="footer-col"> <!-- Kolom footer ke-1 -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"> <!-- Wadah logo dan teks brand di footer -->
+                <img src="file/logo_unram.png" alt="Logo UNRAM" style="height:38px"> <!-- Logo Universitas Mataram setinggi 38px -->
+                <h4 style="margin-bottom:0;color:var(--emas)">MatriksEdu</h4> <!-- Judul brand footer berwarna emas -->
+            </div> <!-- Akhir wadah logo dan teks brand -->
+            <p>Media Pembelajaran Matematika Interaktif<br>FKIP Universitas Mataram.</p> <!-- Deskripsi singkat media pembelajaran FKIP UNRAM -->
+            <div class="social-links"> <!-- Kontainer ikon tautan media sosial -->
+                <a href="https://wa.me/6283894967249" class="social-icon" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a> <!-- Link kontak WhatsApp -->
+                <a href="https://www.instagram.com/sitikholilahagustia" class="social-icon" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a> <!-- Link profil Instagram -->
+                <a href="https://www.tiktok.com/@kholilah_23" class="social-icon" title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a> <!-- Link profil TikTok -->
+                <a href="https://www.facebook.com/share/17bgmoMnb4/" class="social-icon" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a> <!-- Link profil Facebook -->
+            </div> <!-- Akhir kontainer ikon media sosial -->
+        </div> <!-- Akhir kolom footer ke-1 -->
+        <!-- Kolom 2: Navigasi --> <!-- Penanda kolom footer kedua -->
+        <div class="footer-col"> <!-- Kolom footer ke-2 -->
+            <h4>Navigasi</h4> <!-- Judul kolom navigasi -->
+            <ul> <!-- Daftar link navigasi internal -->
+                <li><a href="beranda.html"><i class="fa fa-home"></i> Beranda</a></li> <!-- Link cepat ke Beranda -->
+                <li><a href="pengertian.html"><i class="fa fa-book"></i> Materi Matriks</a></li> <!-- Link cepat ke Pengertian & Ordo -->
+                <li><a href="video_lokal_1.html"><i class="fa fa-video"></i> Video Belajar</a></li> <!-- Link cepat ke Video Belajar -->
+                <li><a href="evaluasi.html"><i class="fa fa-tasks"></i> Latihan Soal</a></li> <!-- Link cepat ke Latihan Soal -->
+                <li><a href="profil.html"><i class="fa fa-user"></i> Profil</a></li> <!-- Link cepat ke Profil Pengembang -->
+            </ul> <!-- Akhir daftar link cepat -->
+        </div> <!-- Akhir kolom footer ke-2 -->
+        <!-- Kolom 3: Link Terkait --> <!-- Penanda kolom footer ketiga -->
+        <div class="footer-col"> <!-- Kolom footer ke-3 -->
+            <h4>Link Terkait</h4> <!-- Judul kolom link terkait -->
+            <ul> <!-- Daftar link eksternal dan file modul/LKPD -->
+                <li><a href="https://unram.ac.id" target="_blank"><i class="fa fa-globe"></i> Website UNRAM</a></li> <!-- Link eksternal ke website resmi UNRAM -->
+                <li><a href="https://fkip.unram.ac.id" target="_blank"><i class="fa fa-university"></i> FKIP UNRAM</a></li> <!-- Link eksternal ke website resmi FKIP UNRAM -->
+                <li><a href="pdf_modul.html"><i class="fa fa-file-pdf"></i> Modul Matriks</a></li> <!-- Link cepat ke Modul Matriks PDF -->
+                <li><a href="pdf_lkpd.html"><i class="fa fa-file-signature"></i> LKPD Matriks</a></li> <!-- Link cepat ke LKPD Matriks PDF -->
+                <li><a href="tanya_jawab.html"><i class="fa fa-comments"></i> Tanya Jawab</a></li> <!-- Link cepat ke Tanya Jawab -->
+            </ul> <!-- Akhir daftar link terkait -->
+        </div> <!-- Akhir kolom footer ke-3 -->
+    </div> <!-- Akhir layout grid footer -->
+    <div class="footer-bottom"> <!-- Kontainer teks hak cipta di bagian paling bawah footer -->
+        &copy; 2026 MatriksEdu &mdash; FKIP Universitas Mataram. Hak Cipta Dilindungi. <!-- Teks hak cipta tahun 2026 -->
+    </div> <!-- Akhir kontainer teks hak cipta -->
+</footer> <!-- Akhir bagian bawah halaman (footer) -->
+
+</body> <!-- Akhir dari bagian body -->
+</html> <!-- Akhir dari dokumen HTML -->
